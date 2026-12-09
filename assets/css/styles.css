@@ -217,7 +217,8 @@ ul{padding:0;list-style:none}
   opacity:0;transition:opacity .4s ease;
 }
 .cf-slide.is-active figcaption{opacity:1}
-.cf.is-moving .cf-slide figcaption{opacity:0}
+.cf.is-moving .cf-slide figcaption,
+.cf.is-dragging .cf-slide figcaption{opacity:0}
 .cf-slide .num{
   font-family:var(--f-lab);font-size:10px;letter-spacing:.24em;color:var(--brass);
 }
