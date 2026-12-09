@@ -121,7 +121,11 @@
         var far = Math.max(Math.min(ad, 2) - 1, 0);
         var scale = 1 - 0.13 * near - 0.10 * far;
         var blur = 3.4 * near + 4 * far;
-        var op = ad <= 1 ? 1 - 0.48 * ad : Math.max(0, 0.52 - 0.52 * far);
+        /* hold full opacity until a card is half way out, so the outgoing and
+           incoming photos never cross-fade into each other (no ghosting) */
+        var op = ad <= 0.5 ? 1
+               : (ad <= 1 ? 1 - 0.48 * (ad - 0.5) / 0.5
+                          : Math.max(0, 0.52 - 0.52 * (ad - 1)));
         slide.style.transform =
           'translate(-50%,0) translateX(' + (dd * w * SIDE).toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
         slide.style.opacity = op.toFixed(3);
