@@ -313,8 +313,21 @@ ul{padding:0;list-style:none}
 }
 
 @media (max-width:900px){
-  .head-in{gap:20px}
   .nav{display:none}
+  /* two-row header from here down so the nav never disappears */
+  .head-in{height:auto;flex-wrap:wrap;padding:22px var(--pad) 0;border-bottom:0;gap:0}
+  .brand{font-size:22px;letter-spacing:.24em}
+  .head-phone{font-size:10px;letter-spacing:.14em;margin-left:auto}
+  .head-meta{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:8px var(--pad) 15px;
+    border-bottom:1px solid var(--brass);
+    font-family:var(--f-lab);font-size:9px;letter-spacing:.2em;
+  }
+  .meta-place{color:var(--vellum)}
+  .meta-links{display:flex;gap:6px;align-items:baseline;color:var(--brass);letter-spacing:.12em}
+  .meta-links a{color:var(--brass)}
+  .meta-links .dot{opacity:.6}
   .plates{gap:16px}
   .atelier-in{grid-template-columns:1fr;gap:36px}
   .atelier-media{aspect-ratio:342/260}
