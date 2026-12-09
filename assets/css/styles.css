@@ -330,6 +330,11 @@ ul{padding:0;list-style:none}
   .meta-links .dot{opacity:.6}
   .plates{gap:16px}
   .atelier-in{grid-template-columns:1fr;gap:36px}
+  /* four values stay on one row here, so the type has to give way to keep
+     each value clear of the divider beside it */
+  .strip-in strong{font-size:21px;letter-spacing:.06em}
+  .strip-in span{font-size:8px;letter-spacing:.16em}
+  .strip-in p + p::before{height:54px}
   .atelier-media{aspect-ratio:342/260}
 }
 
@@ -369,14 +374,14 @@ ul{padding:0;list-style:none}
   .btn{min-width:200px;padding:15px 26px;font-size:14px}
   .btn-brass{margin-top:30px}
 
-  .strip-in{grid-template-columns:repeat(2,1fr);row-gap:34px;padding-block:26px}
-  .strip-in p:nth-child(3)::before{display:none}
-  .strip-in p:nth-child(3){grid-column:1}
-  .strip-in p:nth-child(odd)::before{display:none}
-  .strip-in p:nth-child(even)::before{
-    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
-    width:1px;height:52px;background:var(--hair);
+  /* two columns: one continuous rule down the middle, inset from both
+     hairlines, instead of a divider hanging off each cell */
+  .strip-in{grid-template-columns:repeat(2,1fr);row-gap:30px;padding-block:28px;position:relative}
+  .strip-in::after{
+    content:"";position:absolute;left:50%;top:28px;bottom:28px;width:1px;
+    background:var(--hair);transform:translateX(-.5px);
   }
+  .strip-in p::before{display:none!important}
   .strip-in strong{font-size:17px}
   .strip-in span{font-size:8px;letter-spacing:.18em}
 
