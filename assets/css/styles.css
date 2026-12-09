@@ -1,0 +1,410 @@
+/* Dantelle — St. Aldwyn's direction
+   Deep teal ground, vellum panels, brass hairlines.
+   Italiana display · Marcellus labels · Inter Tight latin body
+   Noto Naskh Arabic display · IBM Plex Sans Arabic body */
+
+:root{
+  --deep:#0E1B1C;
+  --vellum:#F4ECDB;
+  --brass:#C9A24B;
+  --brass-d:#8C6F2A;
+  --ink:#16201F;
+  --muted:#5C5A4E;
+  --hair:#2C3A38;
+  --hair-l:#CBBFA4;
+
+  --f-dis:'Italiana', 'Times New Roman', serif;
+  --f-lab:'Marcellus', Georgia, serif;
+  --f-body:'Inter Tight', system-ui, sans-serif;
+  --f-ar:'Noto Naskh Arabic', 'Times New Roman', serif;
+  --f-arb:'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --pad:96px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--deep);
+  color:var(--vellum);
+  font-family:var(--f-arb);
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--brass);color:var(--deep);padding:12px 20px;
+}
+.skip:focus{left:16px;top:16px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,27,28,.92);
+  backdrop-filter:blur(10px);
+  transition:box-shadow .3s ease, background .3s ease;
+}
+.site-head.is-stuck{box-shadow:0 1px 0 rgba(201,162,75,.35)}
+.head-in{
+  display:flex;align-items:center;gap:44px;
+  padding:0 var(--pad);
+  height:112px;
+  border-bottom:1px solid var(--brass);
+}
+.brand{
+  font-family:var(--f-dis);
+  font-size:30px;letter-spacing:.22em;
+  color:var(--vellum);
+}
+.nav{
+  display:flex;gap:44px;
+  margin-left:200px;
+  font-family:var(--f-lab);
+  font-size:11px;letter-spacing:.22em;
+  color:var(--vellum);
+}
+.nav a{position:relative;padding-block:6px;opacity:.9;transition:opacity .2s,color .2s}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav a:hover,.nav a:focus-visible,.nav a.is-active{opacity:1;color:var(--brass)}
+.nav a:hover::after,.nav a:focus-visible::after,.nav a.is-active::after{transform:scaleX(1)}
+.head-phone{
+  margin-left:auto;
+  font-family:var(--f-body);
+  font-size:11px;letter-spacing:.18em;
+  color:var(--brass);
+}
+.head-meta{display:none}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  min-height:640px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero picture{position:absolute;inset:0;display:block}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center}
+.hero-veil{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(14,27,28,.72) 0%, rgba(14,27,28,.42) 40%, rgba(14,27,28,.8) 100%),
+    rgba(14,27,28,.35);
+}
+.hero-in{position:relative;text-align:center;padding:80px 24px}
+.hero-label{
+  font-family:var(--f-lab);
+  font-size:11px;letter-spacing:.36em;
+  color:var(--brass);
+  margin-bottom:38px;
+}
+.hero-title{
+  font-family:var(--f-dis);
+  font-weight:400;
+  font-size:clamp(46px,6.6vw,96px);
+  line-height:1.02;
+  letter-spacing:.015em;
+  color:var(--vellum);
+}
+.hero-sub{
+  font-family:var(--f-arb);
+  font-size:clamp(15px,1.4vw,19px);
+  color:var(--vellum);
+  margin-top:28px;
+  line-height:1.9;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:288px;padding:17px 40px;
+  font-family:var(--f-arb);font-weight:700;font-size:15px;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-brass{background:var(--brass);color:var(--deep);margin-top:42px}
+.btn-brass:hover{background:#d8b25e}
+.btn-vellum{background:var(--vellum);color:var(--ink);margin-top:34px}
+.btn-vellum:hover{background:#fff}
+
+/* ---------- numbers strip ---------- */
+.strip{padding:0 var(--pad)}
+.strip-in{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--brass);
+  border-bottom:1px solid var(--hair);
+  padding-block:34px;
+}
+.strip-in p{position:relative;text-align:center}
+.strip-in p + p::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:1px;height:68px;background:var(--hair);
+}
+.strip-in strong{
+  display:block;
+  font-family:var(--f-dis);font-weight:400;
+  font-size:26px;letter-spacing:.08em;
+  color:var(--brass);
+}
+.strip-in span{
+  display:block;margin-top:6px;
+  font-family:var(--f-lab);
+  font-size:9px;letter-spacing:.22em;
+  color:var(--vellum);
+}
+
+/* ---------- shared section bits ---------- */
+.eyebrow{
+  font-family:var(--f-lab);
+  font-size:10px;letter-spacing:.34em;
+  color:var(--brass);
+}
+.eyebrow-dark{color:var(--brass-d)}
+.eyebrow.center{text-align:center}
+.sec-title{
+  font-family:var(--f-dis);font-weight:400;
+  font-size:clamp(38px,4.2vw,58px);
+  letter-spacing:.02em;line-height:1.1;
+  margin-top:18px;
+}
+.sec-title.dark{color:var(--ink)}
+.sec-note{font-family:var(--f-arb);font-size:17px;line-height:1.9}
+
+/* ---------- our work ---------- */
+.work{padding:72px var(--pad) 0}
+.sec-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
+}
+.plates{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:24px;margin-top:54px;
+}
+.plate-media{aspect-ratio:612/420;overflow:hidden}
+.plate-media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.plate:hover .plate-media img{transform:scale(1.03)}
+.plate figcaption{
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  padding:24px 0 22px;
+  border-bottom:1px solid var(--hair);
+}
+.plate .num{
+  font-family:var(--f-lab);font-size:10px;letter-spacing:.24em;color:var(--brass);
+}
+.plate .cap{
+  font-family:var(--f-arb);font-weight:500;font-size:17px;color:var(--vellum);
+}
+.brides{
+  display:flex;align-items:baseline;justify-content:space-between;gap:32px;
+  padding:34px 0 0;
+}
+.brides-label{font-family:var(--f-arb);font-size:13px;color:var(--brass)}
+.brides-names{
+  font-family:var(--f-body);font-size:9px;letter-spacing:.18em;
+  color:var(--muted);text-align:right;
+}
+
+/* ---------- atelier ---------- */
+.atelier{background:var(--vellum);color:var(--ink);margin-top:96px}
+.atelier-in{
+  display:grid;grid-template-columns:520px 1fr;
+  gap:84px;align-items:start;
+  padding:70px var(--pad);
+}
+.atelier-media{aspect-ratio:520/560;overflow:hidden}
+.atelier-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 22%;
+}
+.atelier-copy{padding-top:6px}
+.atelier-lead{
+  font-family:var(--f-ar);font-weight:700;font-size:18px;line-height:1.9;
+  margin-top:16px;
+}
+.atelier-body{
+  font-family:var(--f-arb);font-size:15px;line-height:2;color:var(--muted);
+  margin-top:14px;
+}
+.svc{margin-top:30px;border-bottom:1px solid var(--hair-l)}
+.svc li{
+  display:grid;grid-template-columns:auto 1fr;gap:26px;
+  border-top:1px solid var(--hair-l);
+  padding:20px 0;
+}
+.svc-num{
+  font-family:var(--f-lab);font-size:10px;letter-spacing:.22em;color:var(--brass-d);
+  padding-top:6px;
+}
+.svc h3{
+  font-family:var(--f-arb);font-weight:700;font-size:17px;
+  text-align:right;line-height:1.7;
+}
+.svc p{
+  font-family:var(--f-arb);font-size:14px;color:var(--muted);
+  text-align:right;line-height:1.9;margin-top:4px;
+}
+
+/* ---------- appointments ---------- */
+.appt{text-align:center;padding:104px var(--pad) 0}
+.appt-title{
+  font-family:var(--f-ar);font-weight:700;
+  font-size:clamp(32px,3.8vw,54px);
+  line-height:1.5;margin-top:26px;
+}
+.appt-sub{
+  font-family:var(--f-arb);font-size:16px;line-height:1.9;
+  margin-top:10px;
+}
+.appt-phone{
+  display:block;
+  font-family:var(--f-dis);
+  font-size:clamp(26px,2.9vw,40px);letter-spacing:.1em;
+  color:var(--brass);
+  margin-top:44px;
+}
+.hours{
+  font-family:var(--f-lab);
+  font-size:10px;letter-spacing:.24em;
+  margin-top:52px;
+}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:96px;border-top:1px solid var(--hair)}
+.foot-in{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:40px;
+  padding:56px var(--pad) 64px;
+}
+.foot-logo{
+  font-family:var(--f-dis);font-size:26px;letter-spacing:.2em;color:var(--vellum);
+}
+.foot-addr{
+  font-family:var(--f-arb);font-size:12px;color:var(--vellum);
+  margin-top:10px;line-height:1.9;
+}
+.foot-right{text-align:right}
+.foot-phone{
+  font-family:var(--f-body);font-size:11px;letter-spacing:.18em;color:var(--brass);
+}
+.foot-note{
+  font-family:var(--f-arb);font-size:9px;letter-spacing:.06em;color:var(--muted);
+  margin-top:10px;
+}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  :root{--pad:56px}
+  .nav{margin-left:24px;gap:28px}
+  .atelier-in{grid-template-columns:1fr 1fr;gap:48px}
+}
+
+@media (max-width:900px){
+  .head-in{gap:20px}
+  .nav{display:none}
+  .plates{gap:16px}
+  .atelier-in{grid-template-columns:1fr;gap:36px}
+  .atelier-media{aspect-ratio:342/260}
+}
+
+@media (max-width:760px){
+  :root{--pad:24px}
+
+  body{font-size:15px}
+
+  .site-head{position:sticky}
+  .head-in{
+    height:auto;
+    flex-wrap:wrap;
+    padding:22px var(--pad) 0;
+    border-bottom:0;
+    gap:0;
+  }
+  .brand{font-size:20px;letter-spacing:.24em}
+  .head-phone{font-size:9px;letter-spacing:.14em;margin-left:auto}
+  .head-meta{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:8px var(--pad) 0;
+    border-bottom:1px solid var(--brass);
+    padding-bottom:16px;
+    font-family:var(--f-lab);font-size:8px;letter-spacing:.2em;
+  }
+  .meta-place{color:var(--vellum)}
+  .meta-links{display:flex;gap:6px;align-items:baseline;color:var(--brass);letter-spacing:.12em}
+  .meta-links a{color:var(--brass)}
+  .meta-links .dot{opacity:.6}
+
+  .hero{min-height:380px}
+  .hero-img{object-position:center 30%}
+  .hero-in{padding:56px 24px}
+  .hero-label{font-size:8px;letter-spacing:.3em;margin-bottom:26px}
+  .hero-title{font-size:42px;letter-spacing:.01em}
+  .hero-sub{font-size:13px;margin-top:20px}
+  .btn{min-width:200px;padding:15px 26px;font-size:14px}
+  .btn-brass{margin-top:30px}
+
+  .strip-in{grid-template-columns:repeat(2,1fr);row-gap:34px;padding-block:26px}
+  .strip-in p:nth-child(3)::before{display:none}
+  .strip-in p:nth-child(3){grid-column:1}
+  .strip-in p:nth-child(odd)::before{display:none}
+  .strip-in p:nth-child(even)::before{
+    content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:1px;height:52px;background:var(--hair);
+  }
+  .strip-in strong{font-size:17px}
+  .strip-in span{font-size:8px;letter-spacing:.18em}
+
+  .work{padding:56px var(--pad) 0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-title{font-size:38px;margin-top:14px}
+  .sec-note{font-size:13px}
+  .plates{grid-template-columns:1fr;gap:0;margin-top:34px}
+  .plate{margin-bottom:0}
+  .plate-media{aspect-ratio:342/300}
+  .plate figcaption{padding:16px 0 14px;gap:6px}
+  .plate .cap{font-size:14px}
+  .brides{flex-direction:column;align-items:flex-start;gap:8px;padding-top:26px}
+  .brides-label{font-size:11px}
+  .brides-names{font-size:8px;line-height:1.9;text-align:left;letter-spacing:.14em}
+
+  .atelier{margin-top:64px}
+  .atelier-in{padding:36px var(--pad) 44px;gap:26px}
+  .atelier-copy{padding-top:0}
+  .atelier-lead{font-size:14px;margin-top:12px}
+  .atelier-body{font-size:12.5px;line-height:1.95;margin-top:10px}
+  .svc{margin-top:22px}
+  .svc li{padding:14px 0;gap:18px}
+  .svc h3{font-size:14px}
+  .svc p{font-size:13px}
+
+  .appt{padding:64px var(--pad) 0}
+  .appt-title{font-size:32px;margin-top:18px}
+  .appt-sub{font-size:12.5px;line-height:1.95;margin-top:8px}
+  .appt-phone{font-size:26px;letter-spacing:.08em;margin-top:34px}
+  .btn-vellum{margin-top:26px}
+  .hours{font-size:9px;letter-spacing:.16em;margin-top:34px;line-height:2.4}
+
+  .site-foot{margin-top:64px}
+  .foot-in{flex-direction:column;gap:22px;padding:38px var(--pad) 44px}
+  .foot-logo{font-size:18px}
+  .foot-addr{font-size:11px}
+  .foot-right{text-align:left}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .plate-media img,.btn{transition:none}
+}
