@@ -137,8 +137,12 @@
       });
     }
 
+    var movingTimer = null;
     function go(next) {
       index = (next + total) % total;
+      cf.classList.add('is-moving');
+      clearTimeout(movingTimer);
+      movingTimer = setTimeout(function () { cf.classList.remove('is-moving'); }, 700);
       render(0);
     }
 
