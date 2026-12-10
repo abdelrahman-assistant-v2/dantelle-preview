@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=43">
+<link rel="stylesheet" href="assets/css/styles.css?v=47">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -150,69 +150,83 @@
 
   <!-- ============ the brides: photo grid ============ -->
   <section class="brides" id="the-brides">
-    <div class="sec-grid">
-      <div class="sec-aside reveal">
-        <p class="eyebrow">&sect; 02</p>
-        <p class="eyebrow">THE BRIDES</p>
-      </div>
-      <div class="sec-body">
-        <h2 class="sec-title brides-title reveal">Brides who wore Dantelle.</h2>
-        <p class="sec-note reveal">From the gallery&rsquo;s own Instagram &mdash; real brides, real fittings, no stock photos.</p>
-      </div>
+    <div class="bw-head">
+      <p class="eyebrow">&sect; 02 &mdash; THE BRIDES</p>
+      <h2 class="sec-title bw-title">Brides who wore <em>Dantelle</em>.</h2>
+      <p class="bw-sub">Real brides, real fittings, photographed at the gallery. Every frame comes from the gallery&rsquo;s own Instagram.</p>
     </div>
 
-    <div class="bg-scroll" data-brides-gallery>
-      <div class="bg-stage">
-      <div class="bg-glow" aria-hidden="true"></div>
-      <div class="bg-cards">
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/bride-red-room-640.webp" width="1000" height="1333"
-               decoding="async" alt="Bride in a fitted lace gown with a long train, against a deep red wall">
-            <figcaption><span class="bg-num">01</span><span class="bg-cap">The train, in full</span></figcaption>
+    <div class="bw">
+      <div class="bw-col">
+        <figure class="bw-photo">
+          <img src="assets/img/ig/bride-red-room-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Bride in a fitted lace gown with a long train, against a deep red wall">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;The train, in full.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
         </figure>
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/the-staircase-640.webp" width="1000" height="1333"
-               decoding="async" alt="Bride seated on a staircase in a voluminous tulle gown with a long veil">
-            <figcaption><span class="bg-num">02</span><span class="bg-cap">The staircase</span></figcaption>
-        </figure>
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/lace-sleeves-640.webp" width="1000" height="1333"
-               decoding="async" alt="Bride in a long-sleeved lace gown with a soft veil, seated outdoors">
-            <figcaption><span class="bg-num">03</span><span class="bg-cap">Lace sleeves</span></figcaption>
-        </figure>
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/bouquet-640.webp" width="1000" height="1333"
-               decoding="async" alt="Bride in a lace gown holding a white bouquet">
-            <figcaption><span class="bg-num">04</span><span class="bg-cap">The bouquet</span></figcaption>
-        </figure>
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/under-the-arch-640.webp" width="1000" height="1333"
-               decoding="async" alt="Bride raising her bouquet under a flower arch">
-            <figcaption><span class="bg-num">05</span><span class="bg-cap">Under the arch</span></figcaption>
-        </figure>
-          <figure class="bg-card" data-card>
-            <img data-src="assets/img/ig/on-the-form-640.webp" width="1000" height="1773"
-               decoding="async" alt="A Dantelle gown on the fitting form, train spread out">
-            <figcaption><span class="bg-num">06</span><span class="bg-cap">On the form</span></figcaption>
-        </figure>
-      </div>
-      <p class="bg-caption" aria-live="polite"><span class="bg-num" data-bg-num>01</span><span class="bg-cap" data-bg-cap>The train, in full</span></p>
-      <div class="bg-nav">
-        <button class="bg-arrow bg-prev" type="button" aria-label="Previous bride">&#8249;</button>
-        <div class="bg-dots" role="tablist" aria-label="Choose a bride">
-          <button class="bg-dot is-on" type="button" role="tab" data-i="0" aria-label="Bride 1" aria-selected="true"></button>
-          <button class="bg-dot" type="button" role="tab" data-i="1" aria-label="Bride 2" aria-selected="false"></button>
-          <button class="bg-dot" type="button" role="tab" data-i="2" aria-label="Bride 3" aria-selected="false"></button>
-          <button class="bg-dot" type="button" role="tab" data-i="3" aria-label="Bride 4" aria-selected="false"></button>
-          <button class="bg-dot" type="button" role="tab" data-i="4" aria-label="Bride 5" aria-selected="false"></button>
-          <button class="bg-dot" type="button" role="tab" data-i="5" aria-label="Bride 6" aria-selected="false"></button>
+        <div class="bw-tile">
+          <span class="bw-tile-name">Nasr City</span>
+          <span class="bw-tile-sub">Cairo &middot; Egypt</span>
         </div>
-        <button class="bg-arrow bg-next" type="button" aria-label="Next bride">&#8250;</button>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/lace-detail-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Close detail of hand-worked lace on a Dantelle gown">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;Lace, up close.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
       </div>
+
+      <div class="bw-col">
+        <div class="bw-tile">
+          <span class="bw-tile-name">By appointment</span>
+          <span class="bw-tile-sub">Private fittings</span>
+        </div>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/bouquet-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Bride in a lace gown holding a white bouquet">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;A white bouquet.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/train-detail-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Hand-finished train of a Dantelle bridal gown">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;Hand-finished train.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bw-col">
+        <figure class="bw-photo">
+          <img src="assets/img/ig/on-the-form-640.webp" width="1000" height="1773" loading="lazy" decoding="async"
+               alt="A Dantelle gown on the fitting form, train spread out">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;On the form, before the fitting.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
+        <div class="bw-tile">
+          <span class="bw-tile-name">Made to measure</span>
+          <span class="bw-tile-sub">Every gown fitted</span>
+        </div>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/sleeve-detail-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Sleeve detail on a Dantelle bridal gown">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;Sleeve detail.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="bw-col">
+        <div class="bw-tile is-brass">
+          <span class="bw-tile-name">Rented, not sold</span>
+          <span class="bw-tile-sub">Bridal rental</span>
+        </div>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/under-the-arch-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Bride raising her bouquet under a flower arch">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;Under the flower arch.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
+        <figure class="bw-photo">
+          <img src="assets/img/ig/lace-sleeves-640.webp" width="1000" height="1333" loading="lazy" decoding="async"
+               alt="Bride in a long-sleeved lace gown with a soft veil, seated outdoors">
+          <figcaption class="bw-cap"><span class="bw-q">&ldquo;Lace sleeves, soft veil.&rdquo;</span><span class="bw-attr">@dantelle.wedding.gallery</span></figcaption>
+        </figure>
       </div>
     </div>
 
-    <p class="credit reveal">Photography from <a href="https://www.instagram.com/dantelle.wedding.gallery/" target="_blank" rel="noopener">@dantelle.wedding.gallery</a></p>
+    <p class="credit">Photography from <a href="https://www.instagram.com/dantelle.wedding.gallery/" target="_blank" rel="noopener">@dantelle.wedding.gallery</a></p>
   </section>
 
   <!-- ============ the films: reels ============ -->
@@ -447,6 +461,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=46" defer></script>
+<script src="assets/js/main.js?v=47" defer></script>
 </body>
 </html>

@@ -1016,3 +1016,103 @@ body{ font-family:var(--f-body); line-height:1.65; }
   .det-item{transition:none}
   .bg-item img{transform:none !important}
 }
+
+/* ==========================================================================
+   v47 — the brides: editorial testimonial wall (Alder Stories reference)
+   Light warm canvas, serif headline with brass italic accent, staggered
+   masonry of portrait cards + press-style tiles. Native image ratios (no crop).
+   ========================================================================== */
+.brides{
+  background:var(--paper);
+  color:var(--ink);
+  border-top:1px solid var(--hair-15);
+  padding-bottom:clamp(30px,3.4vw,48px);
+}
+.bw-head{
+  max-width:840px;margin:0 auto;
+  padding:clamp(52px,6.4vw,92px) clamp(20px,4vw,40px) 0;
+  text-align:center;
+}
+.brides .eyebrow{color:var(--brass-d);letter-spacing:.22em}
+.bw-title{
+  margin-top:16px;
+  font-size:clamp(32px,4.5vw,62px);
+  line-height:1.02;letter-spacing:-.015em;
+  color:var(--ink);
+}
+.bw-title em{color:var(--brass-d);font-style:italic;font-weight:900}
+.bw-sub{
+  margin:16px auto 0;max-width:54ch;
+  font-family:var(--f-body);font-size:clamp(14px,1.25vw,16.5px);
+  line-height:1.6;color:var(--muted);
+}
+.bw{
+  max-width:1200px;margin:clamp(32px,3.8vw,54px) auto 0;
+  padding:0 clamp(16px,3.4vw,40px);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:22px;align-items:start;
+}
+.bw-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.bw-col:nth-child(2),.bw-col:nth-child(4){padding-top:64px}
+.bw-photo{
+  position:relative;margin:0;border-radius:12px;overflow:hidden;
+  background:#E7DCC5;
+  box-shadow:0 1px 2px rgba(22,32,31,.06);
+}
+.bw-photo img{width:100%;height:auto;display:block}
+.bw-cap{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:52px 18px 16px;
+  display:flex;flex-direction:column;gap:7px;
+  background:linear-gradient(180deg,rgba(14,27,28,0) 0%,rgba(14,27,28,.42) 42%,rgba(14,27,28,.84) 100%);
+  color:var(--vellum);
+}
+.bw-q{
+  font-family:var(--f-disp);font-style:italic;font-weight:400;
+  font-size:clamp(15px,1.2vw,18px);line-height:1.28;letter-spacing:-.005em;
+}
+.bw-attr{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(244,236,219,.7);
+}
+.bw-tile{
+  min-height:152px;border-radius:12px;
+  background:#EDE2CB;border:1px solid rgba(201,162,75,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:9px;text-align:center;padding:22px 16px;
+}
+.bw-tile-name{
+  font-family:var(--f-disp);font-weight:700;
+  font-size:clamp(18px,1.55vw,24px);line-height:1.12;color:var(--ink);
+}
+.bw-tile-sub{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--brass-d);
+}
+.bw-tile.is-brass{background:var(--brass);border-color:transparent}
+.bw-tile.is-brass .bw-tile-name{color:var(--ink)}
+.bw-tile.is-brass .bw-tile-sub{color:rgba(14,27,28,.72)}
+.brides .credit{
+  color:var(--muted);text-align:center;
+  padding-top:clamp(24px,2.8vw,38px);
+}
+.brides .credit a{color:var(--brass-d);border-bottom-color:rgba(201,162,75,.5)}
+
+@media (max-width:900px){
+  .bw{grid-template-columns:repeat(2,1fr);gap:16px}
+  .bw-col{gap:16px}
+  .bw-col:nth-child(2),.bw-col:nth-child(4){padding-top:40px}
+  .bw-col:nth-child(3){padding-top:0}
+  .bw-tile{min-height:124px;padding:18px 12px}
+}
+@media (max-width:760px){
+  .bw{grid-template-columns:repeat(2,1fr);gap:13px;padding:0 14px}
+  .bw-col{gap:13px}
+  .bw-col:nth-child(2),.bw-col:nth-child(4){padding-top:32px}
+  .bw-cap{padding:36px 12px 12px;gap:5px}
+  .bw-q{font-size:13.5px;line-height:1.3}
+  .bw-attr{font-size:8px;letter-spacing:.1em}
+  .bw-tile{min-height:112px;padding:16px 10px;gap:6px}
+  .bw-tile-name{font-size:16px}
+  .bw-tile-sub{font-size:8px;letter-spacing:.14em}
+}
