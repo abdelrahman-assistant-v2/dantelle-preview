@@ -209,5 +209,26 @@
     render(0);
   }
 
+  /* ---- hero collage: a slow parallax as the page scrolls away ---- */
+  var collage = document.querySelector('.collage');
+  var hero = document.querySelector('.hero');
+  if (collage && hero && !reduced && window.matchMedia('(min-width:761px)').matches) {
+    var pTicking = false;
+    var drift = function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var span = hero.offsetHeight || 700;
+      if (y <= span + 200) {
+        collage.style.translate = '0 ' + (-(Math.min(y, span) * 0.055)).toFixed(1) + 'px';
+      }
+      pTicking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (pTicking) return;
+      pTicking = true;
+      window.requestAnimationFrame(drift);
+    }, { passive: true });
+    drift();
+  }
+
   onScroll();
 })();
