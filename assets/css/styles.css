@@ -1304,7 +1304,7 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   contain:layout paint;
   transition:opacity .95s var(--m-ease), translate .95s var(--m-ease),
              scale 1.05s var(--m-ease), rotate 1.05s var(--m-ease),
-             flex-grow .7s var(--ease-out);
+             flex-grow .68s cubic-bezier(.42,0,.2,1);
 }
 .det-item.reveal:nth-child(2){ transition-delay:.12s,.12s,.12s,.12s,0s; }
 .det-item.reveal:nth-child(3){ transition-delay:.24s,.24s,.24s,.24s,0s; }
