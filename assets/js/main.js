@@ -33,9 +33,15 @@
     .filter(Boolean);
 
   /* header: hairline shadow once the page moves */
+  var progressBar = document.querySelector('.scroll-progress');
+
   function onScroll() {
-    if (!head) return;
-    head.classList.toggle('is-stuck', window.scrollY > 8);
+    if (head) head.classList.toggle('is-stuck', window.scrollY > 8);
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
     markActive();
   }
 
@@ -131,27 +137,49 @@
     });
   });
 
-  /* ---- hero collage: a slow parallax as the page scrolls away ---- */
-  var collage = document.querySelector('.collage');
+  /* ---- scroll-linked drift: the hero posters and the brides columns move at
+     their own speeds. Transform only, so nothing in the page flow ever moves. ---- */
   var hero = document.querySelector('.hero');
-  if (collage && hero && !reduced && window.matchMedia('(min-width:761px)').matches) {
-    var pTicking = false;
-    var drift = function () {
-      var y = window.scrollY || window.pageYOffset || 0;
+  var driftCols = Array.prototype.slice.call(document.querySelectorAll('.bw-col'));
+  var posters = Array.prototype.slice.call(document.querySelectorAll('.poster'));
+  var wide = window.matchMedia('(min-width:761px)');
+  var driftQueued = false;
+
+  function driftFrame() {
+    driftQueued = false;
+    var vh = window.innerHeight;
+    var y = window.scrollY || window.pageYOffset || 0;
+
+    if (hero && posters.length) {
       var span = hero.offsetHeight || 700;
-      if (y <= span + 200) {
-        collage.style.translate = '0 ' + (-(Math.min(y, span) * 0.055)).toFixed(1) + 'px';
-      }
-      pTicking = false;
-    };
-    window.addEventListener('scroll', function () {
-      if (pTicking) return;
-      pTicking = true;
-      window.requestAnimationFrame(drift);
-    }, { passive: true });
-    drift();
+      var heroY = Math.min(y, span + 140);
+      posters.forEach(function (p, i) {
+        var f = [0.17, 0.10, 0.21, 0.13][i % 4];
+        p.style.transform = wide.matches
+          ? 'translate3d(0,' + (-(heroY * f)).toFixed(1) + 'px,0)'
+          : '';
+      });
+    }
+
+    driftCols.forEach(function (col, i) {
+      var r = col.getBoundingClientRect();
+      if (r.bottom < -260 || r.top > vh + 260) return;
+      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      var amp = wide.matches ? [26, -18, 30, -22][i % 4] : [7, -5, 8, -6][i % 4];
+      col.style.translate = '0 ' + (p * amp).toFixed(1) + 'px';
+    });
   }
 
+  if (!reduced) {
+    var queueDrift = function () {
+      if (driftQueued) return;
+      driftQueued = true;
+      window.requestAnimationFrame(driftFrame);
+    };
+    window.addEventListener('scroll', queueDrift, { passive: true });
+    window.addEventListener('resize', queueDrift);
+    driftFrame();
+  }
 
   /* ---- films: a slideshow, one reel at a time ---- */
   var fs = document.querySelector('[data-films-slider]');

@@ -571,8 +571,6 @@ body{ font-family:var(--f-body); line-height:1.65; }
 
 @media (prefers-reduced-motion:no-preference){
   .js .hero-eyebrow{ animation:riseIn .8s var(--ease-out) .10s both; }
-  .js .hero-title .line-1{ animation:lineIn 1.05s var(--ease-out) .18s both; }
-  .js .hero-title .line-2{ animation:lineIn 1.05s var(--ease-out) .30s both; }
   .js .hero-sub{ animation:riseIn .85s var(--ease-out) .58s both; }
   .js .hero-stats{ animation:riseIn .85s var(--ease-out) .68s both; }
   .js .hero-in .btn{ animation:riseIn .85s var(--ease-out) .78s both; }
@@ -1216,4 +1214,73 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .bw-photo.reveal.is-in:hover,.bw-tile.reveal.is-in:hover{ translate:none !important; }
   .bw-photo:hover img,.det-item:hover img{ scale:none !important; }
   .hero-scroll{ animation:none !important; }
+}
+
+/* ==========================================================================
+   v66 — more motion, same layout
+   Every addition here animates transform or opacity only. Nothing changes
+   size, position in flow, or scroll behaviour: no pinning, no snap, no
+   scroll-jacking. The page scrolls exactly as it did before.
+   ========================================================================== */
+:root{ --m-rise:44px; }
+
+/* ---- a brass hairline tracks the read position ---- */
+.scroll-progress{
+  position:fixed;left:0;top:0;height:2px;width:100%;
+  background:var(--brass);
+  transform:scaleX(0);transform-origin:0 50%;
+  z-index:300;pointer-events:none;
+}
+
+/* ---- the hero headline: each word rises on its own ---- */
+.hero-title .line-1 span,
+.hero-title .line-2 span{ display:inline-block; }
+@keyframes wordIn{
+  from{ opacity:0; translate:0 .2em; rotate:1.6deg; }
+  to{ opacity:1; translate:0 0; rotate:0deg; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero-title .w{ animation:wordIn 1.15s var(--ease-out) both; }
+  .js .hero-title .line-1 .w:nth-child(1){ animation-delay:.14s; }
+  .js .hero-title .line-1 .w:nth-child(2){ animation-delay:.26s; }
+  .js .hero-title .line-2 .w:nth-child(1){ animation-delay:.40s; }
+  .js .hero-title .line-2 .w:nth-child(2){ animation-delay:.52s; }
+  .js .hero-title .line-2 .w:nth-child(3){ animation-delay:.64s; }
+}
+
+/* ---- the brides wall: more travel, and the photograph settles inside its frame ---- */
+.bw-photo.reveal,
+.bw-tile.reveal,
+.atelier-media.reveal{ translate:0 var(--m-rise); }
+.bw-photo.reveal img{ scale:1.075; transition:scale 1.25s var(--m-ease); }
+.bw-photo.reveal.is-in img{ scale:1; }
+
+/* ---- the details crops arrive with a touch of rotation ---- */
+.det-item.reveal{
+  translate:0 40px; scale:.965; rotate:-.5deg;
+  transition:opacity .95s var(--m-ease), translate .95s var(--m-ease),
+             scale 1.05s var(--m-ease), rotate 1.05s var(--m-ease);
+}
+.det-item.reveal.is-in{ translate:0 0; scale:1; rotate:0deg; }
+
+/* ---- the films stage opens up as it arrives ---- */
+.fs.reveal{
+  opacity:0; translate:0 var(--m-rise);
+  transition:opacity 1s var(--m-ease), translate 1s var(--m-ease);
+}
+.fs.reveal.is-in{ opacity:1; translate:0 0; }
+.fs .fs-stage{ scale:.982; transition:scale 1.3s var(--m-ease); }
+.fs.reveal.is-in .fs-stage{ scale:1; }
+
+/* ---- the ticket travels further ---- */
+.ticket.reveal{ translate:0 40px; }
+
+/* ---- reduced motion: everything above, off ---- */
+@media (prefers-reduced-motion:reduce){
+  .det-item.reveal{ translate:none !important; scale:none !important; rotate:none !important; transition:none !important; }
+  .fs.reveal{ opacity:1 !important; translate:none !important; transition:none !important; }
+  .fs .fs-stage{ scale:1 !important; transition:none !important; }
+  .bw-photo.reveal img{ scale:none !important; transition:none !important; }
+  .js .hero-title .w{ animation:none !important; }
+  .scroll-progress{ display:none; }
 }
