@@ -416,8 +416,8 @@
       var anchor = (vh - (small ? 108 : 128)) * 0.5 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
-      var Rx = cw * (small ? 0.80 : 0.86);
-      var Ry = ch * (small ? 0.62 : 0.66);
+      var Rx = cw * (small ? 1.02 : 1.15);
+      var Ry = ch * (small ? 0.50 : 0.55);
       if (bgCardsEl) bgCardsEl.style.perspectiveOrigin = '50% ' + anchor.toFixed(0) + 'px';
       var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
@@ -432,9 +432,9 @@
         var ramp = Math.min(1, Math.max(0, (Math.abs(rel) - 0.15) / 0.85));
         var x = Rx * Math.sin(rad) * ramp;
         var y = Ry * c * ramp;
-        var sc = 1 - ramp * (0.34 - 0.10 * c);
-        var op = 1 - ramp * 0.55;
-        var bl = ramp * (small ? 3.4 : 4.0);
+        var sc = 1 - ramp * (0.48 - 0.06 * c);
+        var op = 1 - ramp * 0.35;
+        var bl = ramp * (small ? 2.2 : 2.6);
         if (reduced) {
           sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; y = 0; ramp = 0;
         }
