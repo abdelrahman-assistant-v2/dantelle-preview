@@ -404,7 +404,7 @@
       var w = bg.offsetWidth || 1200;
       var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
-      var Rx = w * (small ? 0.30 : 0.26);
+      var Rx = w * (small ? 0.31 : 0.27);
       var Rz = small ? 90 : 150;
       var base = reduced ? manual : progress * 900 + manual;
       var best = -2, bestI = 0;
