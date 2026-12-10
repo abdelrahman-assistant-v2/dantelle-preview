@@ -400,7 +400,7 @@
       var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
       var Rx = w * (small ? 0.16 : 0.20);
-      var Ry = h * (small ? 0.08 : 0.11);
+      var Ry = h * (small ? 0.03 : 0.05);
       var tilt = small ? 0.45 : 0.55;
       var base = progress * 900 + manual;
 
@@ -410,13 +410,13 @@
         var depth = c0;                        /* 1 front, -1 back */
         var x = Rx * s0;
         var y = -Ry * tilt * (c0 - 1);
-        var scale = 0.45 + 0.55 * Math.pow((depth + 1) / 2, 1.6);
-        var op = depth > 0.55 ? 1 : (depth < -0.2 ? 0 : Math.min(0.8, (depth + 0.2) * 0.85));
+        var scale = 0.50 + 0.50 * Math.pow((depth + 1) / 2, 1.4);
+        var op = depth > 0.55 ? 1 : (depth < -0.15 ? 0 : Math.min(0.55, (depth + 0.15) * 0.78));
         var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.8);
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
           'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
         var im0 = card.querySelector('img');
-        if (im0 && im0.getAttribute('src') && !(im0.complete && im0.naturalWidth)) op = 0;
+        if (im0 && (!im0.getAttribute('src') || !(im0.complete && im0.naturalWidth))) op = 0;
         card.style.opacity = op.toFixed(2);
         card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(60 + Math.round(depth * 50));
