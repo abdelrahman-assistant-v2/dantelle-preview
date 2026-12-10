@@ -426,10 +426,10 @@
         var raw = i + spin;
         var s = ((raw % bgTotal) + bgTotal) % bgTotal;
         var rel = s > bgTotal / 2 ? s - bgTotal : s;
-        var th = rel * 22;
+        var th = rel * 26;
         var rad = th * Math.PI / 180;
         var c = Math.cos(rad);
-        var ramp = Math.min(1, Math.max(0, (Math.abs(rel) - 0.30) / 3.0));
+        var ramp = Math.min(1, Math.max(0, (Math.abs(rel) - 0.30) / 3.6));
         var x = Rx * Math.sin(rad) * ramp;
         var y = Ry * c * ramp;
         var sc = (1 - 0.42 * ramp) * (0.58 + 0.42 * (c + 1) / 2);
@@ -443,7 +443,7 @@
         card.style.opacity = op.toFixed(2);
         card.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(1000 + Math.round((1 - ramp) * 300 + c * 40));
-        card.style.visibility = Math.abs(rel) > 4.2 ? 'hidden' : 'visible';
+        card.style.visibility = Math.abs(rel) > 4.6 ? 'hidden' : 'visible';
         card.style.willChange = Math.abs(rel) < 3 ? 'transform, opacity, filter' : 'auto';
         var img = card.querySelector('img');
         if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 4) {
