@@ -448,7 +448,7 @@
           img.setAttribute('src', img.getAttribute('data-src'));
           img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
-        if (i < bgTotal / 2 && Math.abs(rel) < bestAbs) { bestAbs = Math.abs(rel); frontIndex = i; }
+        if (Math.abs(rel) < bestAbs) { bestAbs = Math.abs(rel); frontIndex = i; }
       });
 
       bgCards.forEach(function (card, i) {
