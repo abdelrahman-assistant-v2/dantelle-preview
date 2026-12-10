@@ -403,7 +403,7 @@
       var Rx = w * (small ? 0.15 : 0.17);
       var Ry = h * (small ? 0.03 : 0.05);
       var tilt = small ? 0.45 : 0.55;
-      spin = Math.round(progress * bgCards.length);
+      spin = reduced ? 0 : Math.round(progress * bgCards.length);
       var base = -spin * STEP + manual;
 
       bgCards.forEach(function (card, i) {
@@ -414,6 +414,7 @@
         var y = -Ry * tilt * (c0 - 1);
         var scale = 0.62 + 0.38 * Math.pow((depth + 1) / 2, 1.3);
         var op = depth > 0.55 ? 1 : (depth < -0.15 ? 0 : Math.min(0.62, (depth + 0.15) * 0.85));
+        if (reduced) op = i === 0 ? 1 : 0;
         var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.8);
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
           'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';

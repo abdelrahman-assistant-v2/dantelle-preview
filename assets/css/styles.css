@@ -580,6 +580,8 @@ em{font-style:italic}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .bg-scroll{height:100vh}
+  .bg-card{transition:none}
   .reveal{opacity:1;transform:none;transition:none}
   .cf-slide,.cf-nav,.cf-dot,.btn,.nav a::after{transition:none}
 }
