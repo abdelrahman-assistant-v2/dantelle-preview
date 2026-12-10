@@ -381,11 +381,13 @@
   var bg = document.querySelector('[data-brides-gallery]');
   if (bg) {
     var bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
-    bgCards.slice().forEach(function (card) {
-      var cl = card.cloneNode(true);
-      cl.classList.add('bg-clone');
-      card.parentNode.appendChild(cl);
-    });
+    for (var bgClonePass = 0; bgClonePass < 2; bgClonePass++) {
+      bgCards.slice(0, 6).forEach(function (card) {
+        var cl = card.cloneNode(true);
+        cl.classList.add('bg-clone');
+        card.parentNode.appendChild(cl);
+      });
+    }
     bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
     var bgDots = Array.prototype.slice.call(bg.querySelectorAll('.bg-dot'));
     var bgPrev = bg.querySelector('.bg-prev');
@@ -412,7 +414,7 @@
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
       var R = cw * (small ? 0.80 : 0.72);
       var stepY = ch * (small ? 0.26 : 0.24);
-      var spin = reduced ? manual : progress * 6 + manual;
+      var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
 
       bgCards.forEach(function (card, i) {
@@ -425,8 +427,8 @@
         var x = R * Math.sin(rad);
         var z = R * Math.cos(rad);
         var y = rel * stepY;
-        var sc = 0.40 + 0.60 * c;
-        var op = 0.04 + 0.96 * Math.pow(c, 1.45);
+        var sc = 0.42 + 0.58 * Math.pow(c, 1.5);
+        var op = 0.04 + 0.96 * Math.pow(c, 2.2);
         var bl = (1 - c) * (small ? 3.4 : 4.4);
         if (reduced) {
           sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; z = 0; y = 0;
