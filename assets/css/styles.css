@@ -728,51 +728,87 @@ body{ font-family:var(--f-body); line-height:1.65; }
    Same palette, same type scale, same reveal system.
    ========================================================================== */
 
-/* ---------- the brides: three offset columns, no cropping ---------- */
-.brides{padding-bottom:clamp(40px,5vw,64px)}
-.brides-title{font-style:normal}
-.bride-grid{
-  display:flex;align-items:flex-start;
-  gap:clamp(20px,2.4vw,32px);
-  padding:clamp(30px,3.6vw,52px) var(--pad) 0;
+/* ---------- the brides: spatial depth gallery in the brand palette ---------- */
+.brides{
+  background:
+    radial-gradient(120% 90% at 50% 6%, rgba(201,162,75,.10) 0%, rgba(201,162,75,0) 55%),
+    linear-gradient(180deg, #0E1B1C 0%, #142624 52%, #0E1B1C 100%);
+  color:var(--vellum);
+  padding-bottom:clamp(34px,4vw,54px);
 }
-.bg-col{
-  flex:1 1 0;min-width:0;
-  display:flex;flex-direction:column;
-  gap:clamp(20px,2.4vw,32px);
-  will-change:transform;
-}
-.bg-col-b{margin-top:clamp(24px,3.4vw,52px)}
-.bg-col-c{margin-top:clamp(48px,6.8vw,104px)}
-.bg-item{
+.brides .sec-aside{border-right-color:rgba(201,162,75,.30)}
+.brides .eyebrow{color:var(--brass)}
+.brides .sec-title{color:var(--vellum);font-style:normal}
+.brides .sec-note{color:rgba(244,236,219,.72)}
+.brides .credit{color:rgba(244,236,219,.55)}
+.brides .credit a{color:var(--brass);border-bottom-color:rgba(201,162,75,.45)}
+
+.bg-stage{
   position:relative;
-  margin:0;
-  background:var(--paper);
-  border:1px solid var(--hair-15);
-  padding:6px 6px 0;
+  height:clamp(520px,68vh,740px);
+  margin-top:clamp(18px,2.6vw,36px);
   overflow:hidden;
 }
-.bg-item img{
-  width:100%;height:auto;
-  display:block;
-  transition:transform .7s var(--ease-out), filter .45s ease;
+.bg-glow{
+  position:absolute;left:50%;top:50%;
+  width:min(820px,74vw);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(201,162,75,.20) 0%, rgba(201,162,75,.07) 42%, rgba(201,162,75,0) 70%);
+  pointer-events:none;
 }
-.bg-item:hover img{transform:scale(1.02);filter:brightness(1.03)}
-.bg-item figcaption{
+.bg-cards{position:absolute;inset:0}
+.bg-card{
+  position:absolute;left:50%;top:50%;
+  height:clamp(300px,46vh,470px);
+  margin:0;
+  display:flex;flex-direction:column;
+  transform:translate(-50%,-50%);
+  transition:transform .75s var(--ease-out), filter .55s ease, opacity .55s ease;
+  will-change:transform,filter;
+  pointer-events:none;
+  opacity:0;
+}
+.bg-card img{
+  flex:1 1 auto;min-height:0;height:100%;width:auto;
+  object-fit:contain;display:block;
+  border:1px solid rgba(201,162,75,.34);
+  box-shadow:0 26px 64px rgba(0,0,0,.48);
+  background:#0E1B1C;
+}
+.bg-card figcaption{
+  flex:0 0 auto;
   display:flex;align-items:baseline;gap:8px;
-  padding:9px 2px 10px;
-  border-top:1px solid var(--hair-15);
-  margin-top:6px;
-  background:var(--paper);
-  position:relative;
+  padding:10px 2px 0;
+  opacity:0;
+  transition:opacity .45s ease .1s;
 }
-.bg-num{
-  font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;color:var(--brass-d);
+.bg-card.is-active{pointer-events:auto}
+.bg-card.is-active figcaption{opacity:1}
+.bg-num{font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;color:var(--brass)}
+.bg-cap{font-family:var(--f-body);font-size:12px;color:rgba(244,236,219,.9);white-space:nowrap}
+
+.bg-nav{
+  position:absolute;left:0;right:0;bottom:clamp(8px,1.6vw,20px);
+  display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,22px);
 }
-.bg-cap{
-  font-family:var(--f-body);font-size:12px;letter-spacing:.01em;color:var(--ink);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+.bg-arrow{
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(244,236,219,.06);
+  border:1px solid rgba(201,162,75,.4);
+  color:var(--vellum);font-size:19px;line-height:1;cursor:pointer;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
+.bg-arrow:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+.bg-dots{display:flex;align-items:center;gap:7px}
+.bg-dot{
+  width:26px;height:2px;padding:0;border:0;cursor:pointer;
+  background:rgba(244,236,219,.24);
+  transition:background .35s ease,width .35s var(--ease-out);
+}
+.bg-dot:hover{background:rgba(244,236,219,.45)}
+.bg-dot.is-on{background:var(--brass);width:40px}
+
 .credit{
   padding:18px var(--pad) 0;
   font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;
@@ -931,9 +967,11 @@ body{ font-family:var(--f-body); line-height:1.65; }
   .fs-stage{height:clamp(400px,54vh,540px)}
 }
 @media (max-width:760px){
-  .bride-grid{flex-wrap:wrap;gap:14px;padding-top:26px}
-  .bg-col{display:contents}
-  .bg-item{flex:1 1 44%;padding:5px 5px 0}
+  .bg-stage{height:clamp(420px,60vh,520px)}
+  .bg-card{height:clamp(240px,38vh,320px)}
+  .bg-arrow{width:36px;height:36px;font-size:17px}
+  .bg-dot{width:18px}
+  .bg-dot.is-on{width:28px}
   .bg-item figcaption{padding:7px 1px 8px}
   .bg-cap{font-size:11px}
   .films-grid{padding-top:40px}
