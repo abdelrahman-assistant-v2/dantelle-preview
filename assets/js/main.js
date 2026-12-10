@@ -390,9 +390,9 @@
     /* distance -> depth layer: how far out, how small, how soft */
     var LAYER = [
       { x: 0,  y: 0,  s: 1,    r: 0,   b: 0,   o: 1,   z: 14 },
-      { x: 42, y: -5, s: .74,  r: -3,  b: 2.5, o: .92, z: 9 },
-      { x: 72, y: 9,  s: .55,  r: -6,  b: 5,   o: .55, z: 6 },
-      { x: 95, y: -12, s: .40, r: -8,  b: 7.5, o: .28, z: 3 }
+      { x: 26, y: -5, s: .74,  r: -3,  b: 2.5, o: .92, z: 9 },
+      { x: 46, y: 9,  s: .55,  r: -6,  b: 5,   o: .58, z: 6 },
+      { x: 64, y: -12, s: .40, r: -8,  b: 7.5, o: .30, z: 3 }
     ];
 
     function bgPaint() {
@@ -406,7 +406,7 @@
         var ad = Math.min(Math.abs(d), 3);
         var L = LAYER[ad];
         var sign = d < 0 ? -1 : 1;
-        var px = (w * (small ? L.x * 0.62 : L.x) / 100) * sign;
+        var px = (w * (small ? L.x * 0.72 : L.x) / 100) * sign;
         var py = h * L.y / 100;
         card.style.transform = 'translate(-50%,-50%) translate(' + px.toFixed(0) + 'px,' + py.toFixed(0) + 'px) ' +
           'scale(' + L.s + ') rotate(' + (L.r * sign) + 'deg)';

@@ -745,8 +745,8 @@ body{ font-family:var(--f-body); line-height:1.65; }
 
 .bg-stage{
   position:relative;
-  height:clamp(520px,68vh,740px);
-  margin-top:clamp(18px,2.6vw,36px);
+  height:clamp(480px,62vh,660px);
+  margin-top:clamp(6px,1.2vw,18px);
   overflow:hidden;
 }
 .bg-glow{
@@ -758,7 +758,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
 }
 .bg-cards{position:absolute;inset:0}
 .bg-card{
-  position:absolute;left:50%;top:50%;
+  position:absolute;left:50%;top:47%;
   height:clamp(300px,46vh,470px);
   margin:0;
   display:flex;flex-direction:column;
