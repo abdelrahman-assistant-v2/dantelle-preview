@@ -400,7 +400,7 @@
       var r = bg.getBoundingClientRect();
       var vh = window.innerHeight;
       var span = Math.max(1, r.height - vh);
-      return Math.max(0, Math.min(1, (vh - r.top) / span));
+      return Math.max(0, Math.min(1, (-r.top) / span));
     }
 
     function bgPaint() {
@@ -410,9 +410,10 @@
       var anchor = vh * 0.5 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
-      var R = cw * (small ? 0.92 : 0.86);
-      var stepY = ch * (small ? 0.42 : 0.46);
+      var R = cw * (small ? 0.80 : 0.72);
+      var stepY = ch * (small ? 0.30 : 0.30);
       var spin = reduced ? manual : progress * 6 + manual;
+      var bestAbs = 99;
 
       bgCards.forEach(function (card, i) {
         var raw = i + spin;
@@ -424,8 +425,8 @@
         var x = R * Math.sin(rad);
         var z = R * Math.cos(rad);
         var y = rel * stepY;
-        var sc = 0.55 + 0.45 * c;
-        var op = 0.10 + 0.90 * c;
+        var sc = 0.45 + 0.55 * c;
+        var op = 0.05 + 0.95 * Math.pow(c, 1.3);
         var bl = (1 - c) * (small ? 3.4 : 4.4);
         if (reduced) {
           sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; z = 0; y = 0;
@@ -435,13 +436,14 @@
         card.style.opacity = op.toFixed(2);
         card.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(1000 + Math.round(z));
+        card.style.visibility = Math.abs(rel) > 4 ? 'hidden' : 'visible';
         card.style.willChange = Math.abs(rel) < 2 ? 'transform, opacity, filter' : 'auto';
         var img = card.querySelector('img');
         if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 3) {
           img.setAttribute('src', img.getAttribute('data-src'));
           img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
-        if (i < bgTotal / 2 && Math.abs(rel) < 0.5) frontIndex = i;
+        if (i < bgTotal / 2 && Math.abs(rel) < bestAbs) { bestAbs = Math.abs(rel); frontIndex = i; }
       });
 
       bgCards.forEach(function (card, i) {
@@ -452,7 +454,7 @@
         dot.classList.toggle('is-on', i === frontIndex % bgDots.length);
         dot.setAttribute('aria-selected', i === frontIndex % bgDots.length ? 'true' : 'false');
       });
-      if (bgNav) bgNav.style.transform = 'translateY(' + (anchor + ch * 0.5 + (small ? 54 : 76)).toFixed(1) + 'px)';
+      if (bgNav) bgNav.style.transform = 'translateY(' + (vh - r.top - (small ? 54 : 66)).toFixed(1) + 'px)';
       if (bgGlow) bgGlow.style.transform = 'translate(-50%,-50%) translateY(' + anchor.toFixed(1) + 'px)';
     }
 
