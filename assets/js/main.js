@@ -411,7 +411,7 @@
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
       var R = cw * (small ? 0.80 : 0.72);
-      var stepY = ch * (small ? 0.30 : 0.30);
+      var stepY = ch * (small ? 0.26 : 0.24);
       var spin = reduced ? manual : progress * 6 + manual;
       var bestAbs = 99;
 
@@ -425,18 +425,18 @@
         var x = R * Math.sin(rad);
         var z = R * Math.cos(rad);
         var y = rel * stepY;
-        var sc = 0.45 + 0.55 * c;
-        var op = 0.05 + 0.95 * Math.pow(c, 1.3);
+        var sc = 0.40 + 0.60 * c;
+        var op = 0.04 + 0.96 * Math.pow(c, 1.45);
         var bl = (1 - c) * (small ? 3.4 : 4.4);
         if (reduced) {
           sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; z = 0; y = 0;
         }
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + (anchor + y).toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
-          'rotateY(' + (-th * 0.85).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+          'rotateY(' + (-th * 0.95).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
         card.style.opacity = op.toFixed(2);
         card.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(1000 + Math.round(z));
-        card.style.visibility = Math.abs(rel) > 4 ? 'hidden' : 'visible';
+        card.style.visibility = Math.abs(rel) > 3 ? 'hidden' : 'visible';
         card.style.willChange = Math.abs(rel) < 2 ? 'transform, opacity, filter' : 'auto';
         var img = card.querySelector('img');
         if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 3) {
