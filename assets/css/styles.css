@@ -1145,7 +1145,7 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .nav{display:none;left:0}
   .nav.is-open{
     display:flex;flex-direction:column;
-    position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));top:100%;
+    position:absolute;left:0;right:0;top:100%;
     margin:0;padding:4px var(--pad) 10px;
     background:var(--vellum);border-top:1px solid var(--hair-30);border-bottom:1px solid var(--ink);
     gap:0;font-size:12.5px;letter-spacing:.12em;z-index:120;
@@ -1187,4 +1187,47 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .hero-b .hero-stats{margin-top:10px;font-size:8.5px}
   .hero-b .hero-in .btn{margin-top:18px;width:100%;justify-content:center;min-height:48px}
   .hero-b .hero-foot{order:3;margin-top:16px}
+}
+
+/* ==========================================================================
+   v55 — appointments: the ticket and a map card, side by side
+   ========================================================================== */
+
+.appt-duo{
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  gap:20px;
+  align-items:stretch;
+  max-width:1180px;
+  margin:0 auto;
+}
+.appt-duo .ticket{max-width:none;margin:0}
+
+.map-card{
+  display:flex;flex-direction:column;
+  background:var(--paper);
+  border:2px solid var(--brass);
+  border-radius:12px;
+  overflow:hidden;
+}
+.map-card .map-frame{position:relative;flex:1 1 auto;min-height:260px;background:var(--vellum)}
+.map-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-card .map-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 18px;border-top:1px solid var(--hair-15);background:var(--paper);
+}
+.map-card .map-label{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;
+  color:var(--brass-d);text-transform:uppercase;
+}
+.map-card .map-link{
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;
+  color:var(--ink);text-decoration:none;
+  border-bottom:1px solid var(--hair-30);padding-bottom:2px;white-space:nowrap;
+}
+.map-card .map-link:hover{border-bottom-color:var(--brass)}
+
+@media (max-width:980px){
+  .appt-duo{grid-template-columns:1fr;gap:16px;max-width:640px}
+  .map-card .map-frame{flex:0 0 auto;height:240px;min-height:0}
 }
