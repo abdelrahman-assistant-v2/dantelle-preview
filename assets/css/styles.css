@@ -728,39 +728,36 @@ body{ font-family:var(--f-body); line-height:1.65; }
    Same palette, same type scale, same reveal system.
    ========================================================================== */
 
-/* ---------- the brides: masonry, uneven frames ---------- */
+/* ---------- the brides: three offset columns, no cropping ---------- */
 .brides{padding-bottom:clamp(40px,5vw,64px)}
+.brides-title{font-style:normal}
 .bride-grid{
-  columns:3;
-  column-gap:16px;
-  padding:clamp(28px,3.4vw,46px) var(--pad) 0;
+  display:flex;align-items:flex-start;
+  gap:clamp(20px,2.4vw,32px);
+  padding:clamp(30px,3.6vw,52px) var(--pad) 0;
 }
+.bg-col{
+  flex:1 1 0;min-width:0;
+  display:flex;flex-direction:column;
+  gap:clamp(20px,2.4vw,32px);
+  will-change:transform;
+}
+.bg-col-b{margin-top:clamp(24px,3.4vw,52px)}
+.bg-col-c{margin-top:clamp(48px,6.8vw,104px)}
 .bg-item{
   position:relative;
-  display:block;
-  break-inside:avoid;
-  -webkit-column-break-inside:avoid;
-  margin:0 0 16px;
+  margin:0;
   background:var(--paper);
   border:1px solid var(--hair-15);
   padding:6px 6px 0;
   overflow:hidden;
 }
 .bg-item img{
-  width:100%;
+  width:100%;height:auto;
   display:block;
-  object-fit:cover;
-  transition:filter .5s ease;
-  will-change:transform;
-  transform:translate3d(0,0,0) scale(1.08);
+  transition:transform .7s var(--ease-out), filter .45s ease;
 }
-.bg-a img{aspect-ratio:3/4}
-.bg-b img{aspect-ratio:3/4.9}
-.bg-c img{aspect-ratio:1/1}
-.bg-d img{aspect-ratio:4/5}
-.bg-e img{aspect-ratio:3/4.2}
-.bg-f img{aspect-ratio:3/3.6}
-.bg-item:hover img{filter:brightness(1.04) saturate(1.02)}
+.bg-item:hover img{transform:scale(1.02);filter:brightness(1.03)}
 .bg-item figcaption{
   display:flex;align-items:baseline;gap:8px;
   padding:9px 2px 10px;
@@ -785,13 +782,6 @@ body{ font-family:var(--f-body); line-height:1.65; }
 .credit a:hover{color:var(--ink)}
 .credit-inv{color:rgba(244,236,219,.6);padding-top:22px}
 .credit-inv a{color:var(--brass)}
-
-/* staggered reveal inside the masonry */
-.bride-grid .reveal:nth-child(2){transition-delay:.06s}
-.bride-grid .reveal:nth-child(3){transition-delay:.12s}
-.bride-grid .reveal:nth-child(4){transition-delay:.18s}
-.bride-grid .reveal:nth-child(5){transition-delay:.08s}
-.bride-grid .reveal:nth-child(6){transition-delay:.14s}
 
 /* ---------- the films: one reel at a time, slideshow ---------- */
 .films{
@@ -934,17 +924,16 @@ body{ font-family:var(--f-body); line-height:1.65; }
 .foot-credit a{color:var(--brass)}
 
 @media (max-width:1200px){
-  .bride-grid{columns:3}
 }
 @media (max-width:980px){
   .det-in{grid-template-columns:1fr}
   .det-strip{order:2}
-  .bride-grid{columns:2}
   .fs-stage{height:clamp(400px,54vh,540px)}
 }
 @media (max-width:760px){
-  .bride-grid{columns:2;column-gap:10px;padding-top:24px}
-  .bg-item{margin-bottom:10px;padding:5px 5px 0}
+  .bride-grid{flex-wrap:wrap;gap:14px;padding-top:26px}
+  .bg-col{display:contents}
+  .bg-item{flex:1 1 44%;padding:5px 5px 0}
   .bg-item figcaption{padding:7px 1px 8px}
   .bg-cap{font-size:11px}
   .films-grid{padding-top:40px}

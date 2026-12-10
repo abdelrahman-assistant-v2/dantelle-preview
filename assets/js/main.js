@@ -377,18 +377,19 @@
     startTimer();
   }
 
-  /* ---- brides: a light parallax drift on the masonry photos ---- */
-  var brideImgs = Array.prototype.slice.call(document.querySelectorAll('.bg-item img'));
-  if (brideImgs.length && !reduced && window.matchMedia('(min-width:761px)').matches) {
+  /* ---- brides: a light vertical drift per column ---- */
+  var brideCols = Array.prototype.slice.call(document.querySelectorAll('.bg-col'));
+  if (brideCols.length && !reduced && window.matchMedia('(min-width:761px)').matches) {
+    var factors = [-13, 7, -18];
     var bTicking = false;
     var driftBrides = function () {
       var vh = window.innerHeight || 800;
-      brideImgs.forEach(function (img) {
-        var r = img.parentNode.getBoundingClientRect();
-        if (r.bottom < -240 || r.top > vh + 240) return;
-        var p = (r.top + r.height / 2 - vh / 2) / vh;      /* roughly -1 .. 1 */
+      brideCols.forEach(function (col, i) {
+        var r = col.getBoundingClientRect();
+        if (r.bottom < -300 || r.top > vh + 300) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
         p = Math.max(-1, Math.min(1, p));
-        img.style.transform = 'translate3d(0,' + (p * -16).toFixed(1) + 'px,0) scale(1.08)';
+        col.style.transform = 'translate3d(0,' + (p * (factors[i] || 0)).toFixed(1) + 'px,0)';
       });
       bTicking = false;
     };
