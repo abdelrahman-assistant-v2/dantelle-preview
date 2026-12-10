@@ -410,25 +410,29 @@
       var best = -2, bestI = 0;
 
       bgCards.forEach(function (card, i) {
-        var th = (base + i * STEP) * Math.PI / 180;
-        var c0 = Math.cos(th), s0 = Math.sin(th);
-        var depth = c0;                        /* 1 front, -1 back */
-        var x = Rx * s0;
-        var z = Rz * c0;
-        var y = -(small ? 6 : 10) * (1 - c0);
-        var scale = 0.70 + 0.30 * ((depth + 1) / 2);
-        var op = depth > 0.15 ? 1 : Math.max(0, (depth + 0.55) / 0.70) * 0.92;
-        if (depth < -0.5) op = 0;
-        if (reduced) op = i === 0 ? 1 : 0;
-        var blur = reduced ? 0 : Math.max(0, (0.85 - depth) * 2.2);
+        var a = ((base + i * STEP) % 360 + 540) % 360 - 180;   /* -180..180 from the front */
+        var u = Math.abs(a) / 60;                              /* 0 front, 1 next, 2 behind it */
+        var sgn = a < 0 ? -1 : 1;
+        var sc, z, ry, op, bl;
+        if (u <= 1) { sc = 1.00 - 0.14 * u; z = -180 * u; ry = 38 * u; op = 1.00 - 0.10 * u; bl = 1.2 * u; }
+        else if (u <= 2) { sc = 0.86 - 0.16 * (u - 1); z = -180 - 160 * (u - 1); ry = 38 + 17 * (u - 1); op = 0.90 - 0.25 * (u - 1); bl = 1.2 + 1.2 * (u - 1); }
+        else { sc = 0.70 - 0.10 * (u - 2); z = -340 - 130 * (u - 2); ry = 55 + 10 * (u - 2); op = 0.65 - 0.25 * (u - 2); bl = 2.4 + 1.1 * (u - 2); }
+        if (u > 3) op = Math.max(0, 0.40 - 0.40 * (u - 3));
+        if (u > 3.6) op = 0;
+        var cw = bgCards[0].offsetWidth || (small ? 210 : 290);
+        var x = sgn * cw * 0.62 * u;
+        var y = -(small ? 14 : 22) * Math.pow(u, 1.35);
+        if (reduced) { sc = 1; z = 0; ry = 0; op = i === 0 ? 1 : 0; bl = 0; x = 0; y = 0; }
+        var blur = reduced ? 0 : bl;
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
-          'rotateY(' + (-s0 * 32).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+          'rotateY(' + (-sgn * ry).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
         var im0 = card.querySelector('img');
         if (im0 && (!im0.getAttribute('src') || !(im0.complete && im0.naturalWidth))) op = 0;
         card.style.opacity = op.toFixed(2);
         card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-        card.style.zIndex = String(100 + Math.round(depth * 100));
-        card.style.willChange = Math.abs(depth) > 0.25 ? 'transform, opacity, filter' : 'auto';
+        card.style.zIndex = String(1000 - Math.round(u * 120));
+        card.style.willChange = u < 1.2 ? 'transform, opacity, filter' : 'auto';
+        var depth = -u;
         if (depth > best) { best = depth; bestI = i; }
         /* load only cards that are near the front */
         var img = card.querySelector('img');
