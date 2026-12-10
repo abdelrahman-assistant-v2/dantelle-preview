@@ -377,108 +377,113 @@
     startTimer();
   }
 
-  /* ---- brides: spatial depth gallery ---- */
+  /* ---- brides: scroll-driven cylindrical carousel ---- */
   var bg = document.querySelector('[data-brides-gallery]');
   if (bg) {
     var bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
     var bgDots = Array.prototype.slice.call(bg.querySelectorAll('.bg-dot'));
     var bgPrev = bg.querySelector('.bg-prev');
     var bgNext = bg.querySelector('.bg-next');
-    var bgStage = bg.querySelector('.bg-stage');
     var bgTotal = bgCards.length;
-    var bgIndex = 0;
-    /* distance -> depth layer: how far out, how small, how soft */
-    var LAYER = [
-      { x: 0,  y: 0,  s: 1,    r: 0,   b: 0,   o: 1,   z: 14 },
-      { x: 26, y: -5, s: .74,  r: -3,  b: 2.5, o: .92, z: 9 },
-      { x: 46, y: 9,  s: .55,  r: -6,  b: 5,   o: .58, z: 6 },
-      { x: 64, y: -12, s: .40, r: -8,  b: 7.5, o: .30, z: 3 }
-    ];
+    var STEP = 360 / bgTotal;
+    var manual = 0, manualTarget = 0, progress = 0, frontIndex = 0;
+
+    function bgProgress() {
+      var r = bg.getBoundingClientRect();
+      var range = bg.offsetHeight - window.innerHeight;
+      if (range <= 0) return 0;
+      return Math.max(0, Math.min(1, -r.top / range));
+    }
 
     function bgPaint() {
-      var w = bgStage ? bgStage.offsetWidth : 1200;
-      var h = bgStage ? bgStage.offsetHeight : 640;
+      var w = bg.offsetWidth || 1200;
+      var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
+      var Rx = w * (small ? 0.30 : 0.34);
+      var Ry = h * (small ? 0.16 : 0.22);
+      var tilt = small ? 0.45 : 0.55;
+      var base = progress * 900 + manual;
+
       bgCards.forEach(function (card, i) {
-        var d = i - bgIndex;
-        if (d > bgTotal / 2) d -= bgTotal;
-        if (d < -bgTotal / 2) d += bgTotal;
-        var ad = Math.min(Math.abs(d), 3);
-        var L = LAYER[ad];
-        var sign = d < 0 ? -1 : 1;
-        var px = (w * (small ? L.x * 0.72 : L.x) / 100) * sign;
-        var py = h * L.y / 100;
-        card.style.transform = 'translate(-50%,-50%) translate(' + px.toFixed(0) + 'px,' + py.toFixed(0) + 'px) ' +
-          'scale(' + L.s + ') rotate(' + (L.r * sign) + 'deg)';
-        card.style.filter = reduced ? 'none' : 'blur(' + L.b + 'px) brightness(' + (1 - 0.10 * ad).toFixed(2) + ')';
-        card.style.opacity = L.o;
-        card.style.zIndex = String(L.z);
-        card.classList.toggle('is-active', d === 0);
-        card.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        var th = (base + i * STEP) * Math.PI / 180;
+        var c0 = Math.cos(th), s0 = Math.sin(th);
+        var depth = c0;                        /* 1 front, -1 back */
+        var x = Rx * s0;
+        var y = -Ry * tilt * (c0 - 1);
+        var scale = 0.52 + 0.48 * ((depth + 1) / 2);
+        var op = depth < -0.35 ? 0 : Math.min(1, 0.30 + 0.70 * ((depth + 1) / 2));
+        var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.6);
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
+          'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.opacity = op.toFixed(2);
+        card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+        card.style.zIndex = String(60 + Math.round(depth * 50));
+        var front = depth > 0.94;
+        card.classList.toggle('is-front', front);
+        card.setAttribute('aria-hidden', front ? 'false' : 'true');
+        if (front) frontIndex = i;
+        /* load only cards that are near the front */
+        var img = card.querySelector('img');
+        if (img && !img.getAttribute('src') && img.getAttribute('data-src') && depth > 0.2) {
+          img.setAttribute('src', img.getAttribute('data-src'));
+        }
       });
       bgDots.forEach(function (dot, i) {
-        dot.classList.toggle('is-on', i === bgIndex);
-        dot.setAttribute('aria-selected', i === bgIndex ? 'true' : 'false');
+        dot.classList.toggle('is-on', i === frontIndex);
+        dot.setAttribute('aria-selected', i === frontIndex ? 'true' : 'false');
       });
     }
 
-    function bgGo(next) {
-      bgIndex = (next + bgTotal) % bgTotal;
+    function bgTick() {
+      if (Math.abs(manualTarget - manual) > 0.1) {
+        manual += (manualTarget - manual) * 0.14;
+        bgPaint();
+        requestAnimationFrame(bgTick);
+      } else if (manual !== manualTarget) {
+        manual = manualTarget;
+        bgPaint();
+      }
+    }
+    function bgStep(dir) {
+      manualTarget += dir * STEP;
+      requestAnimationFrame(bgTick);
+    }
+    function bgAlignTo(i) {
+      var current = progress * 900 + manualTarget;
+      var want = -i * STEP;
+      var diff = ((want - current) % 360 + 540) % 360 - 180;
+      manualTarget += diff;
+      requestAnimationFrame(bgTick);
+    }
+
+    if (bgPrev) bgPrev.addEventListener('click', function () { bgStep(-1); });
+    if (bgNext) bgNext.addEventListener('click', function () { bgStep(1); });
+    bgDots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { bgAlignTo(i); });
+    });
+
+    var bsw = false, bsx = 0;
+    bg.addEventListener('pointerdown', function (e) { if (e.button) return; bsx = e.clientX; bsw = true; });
+    bg.addEventListener('pointerup', function (e) {
+      if (!bsw) return; bsw = false;
+      var dx = e.clientX - bsx;
+      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; requestAnimationFrame(bgTick); }
+    });
+
+    var bgTicking = false;
+    function bgOnScroll() {
+      progress = bgProgress();
       bgPaint();
+      bgTicking = false;
     }
+    window.addEventListener('scroll', function () {
+      if (bgTicking) return;
+      bgTicking = true;
+      requestAnimationFrame(bgOnScroll);
+    }, { passive: true });
+    window.addEventListener('resize', function () { progress = bgProgress(); bgPaint(); });
 
-    if (bgPrev) bgPrev.addEventListener('click', function () { bgGo(bgIndex - 1); });
-    if (bgNext) bgNext.addEventListener('click', function () { bgGo(bgIndex + 1); });
-    bgDots.forEach(function (dot) {
-      dot.addEventListener('click', function () {
-        var i = parseInt(dot.getAttribute('data-i'), 10);
-        if (!isNaN(i)) bgGo(i);
-      });
-    });
-    bgCards.forEach(function (card, i) {
-      card.addEventListener('click', function () { if (i !== bgIndex) bgGo(i); });
-    });
-
-    if (bgStage) {
-      var bsx = 0, bsy = 0, bsw = false;
-      bgStage.addEventListener('pointerdown', function (e) { if (e.button) return; bsx = e.clientX; bsy = e.clientY; bsw = true; });
-      bgStage.addEventListener('pointerup', function (e) {
-        if (!bsw) return; bsw = false;
-        var dx = e.clientX - bsx, dy = e.clientY - bsy;
-        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) bgGo(bgIndex + (dx < 0 ? 1 : -1));
-      });
-      bgStage.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); bgGo(bgIndex - 1); }
-        else if (e.key === 'ArrowRight') { e.preventDefault(); bgGo(bgIndex + 1); }
-      });
-    }
-
-    /* a slow depth drift as the section travels through the viewport */
-    if (!reduced) {
-      var bgTicking = false;
-      var bgDrift = function () {
-        var r = bg.getBoundingClientRect();
-        var vh = window.innerHeight || 800;
-        if (r.bottom > -200 && r.top < vh + 200) {
-          var p = (r.top + r.height / 2 - vh / 2) / vh;
-          p = Math.max(-1, Math.min(1, p));
-          bgCards.forEach(function (card, i) {
-            var ad = Math.min(Math.abs(i - bgIndex), 3);
-            var extra = p * (14 + ad * 10);
-            card.style.marginTop = extra.toFixed(1) + 'px';
-          });
-        }
-        bgTicking = false;
-      };
-      window.addEventListener('scroll', function () {
-        if (bgTicking) return;
-        bgTicking = true;
-        window.requestAnimationFrame(bgDrift);
-      }, { passive: true });
-      bgDrift();
-    }
-
-    window.addEventListener('resize', bgPaint);
+    progress = bgProgress();
     bgPaint();
   }
 
