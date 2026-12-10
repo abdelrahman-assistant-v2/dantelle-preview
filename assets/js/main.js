@@ -416,8 +416,8 @@
       var anchor = (vh - (small ? 108 : 128)) * 0.5 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
-      var Rx = cw * (small ? 0.86 : 0.92);
-      var Ry = ch * (small ? 0.60 : 0.58);
+      var Rx = cw * (small ? 0.80 : 0.86);
+      var Ry = ch * (small ? 0.62 : 0.66);
       if (bgCardsEl) bgCardsEl.style.perspectiveOrigin = '50% ' + anchor.toFixed(0) + 'px';
       var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
@@ -426,27 +426,27 @@
         var raw = i + spin;
         var s = ((raw % bgTotal) + bgTotal) % bgTotal;
         var rel = s > bgTotal / 2 ? s - bgTotal : s;
-        var th = rel * 26;
+        var th = rel * (360 / bgTotal);
         var rad = th * Math.PI / 180;
         var c = Math.cos(rad);
-        var ramp = Math.min(1, Math.max(0, (Math.abs(rel) - 0.30) / 3.6));
+        var ramp = Math.min(1, Math.max(0, (Math.abs(rel) - 0.15) / 0.85));
         var x = Rx * Math.sin(rad) * ramp;
         var y = Ry * c * ramp;
-        var sc = (1 - 0.42 * ramp) * (0.58 + 0.42 * (c + 1) / 2);
-        var op = 1 - 0.72 * ramp;
-        var bl = ramp * (small ? 4.2 : 5.0);
+        var sc = 1 - ramp * (0.34 - 0.10 * c);
+        var op = 1 - ramp * 0.55;
+        var bl = ramp * (small ? 3.4 : 4.0);
         if (reduced) {
           sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; y = 0; ramp = 0;
         }
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + (anchor + y).toFixed(1) + 'px,0) ' +
-          'rotate(' + (th * 0.55).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+          'rotate(' + (th * 0.8).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
         card.style.opacity = op.toFixed(2);
         card.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(1000 + Math.round((1 - ramp) * 300 + c * 40));
-        card.style.visibility = Math.abs(rel) > 4.6 ? 'hidden' : 'visible';
-        card.style.willChange = Math.abs(rel) < 3 ? 'transform, opacity, filter' : 'auto';
+        card.style.visibility = Math.abs(rel) > 8.2 ? 'hidden' : 'visible';
+        card.style.willChange = Math.abs(rel) < 4 ? 'transform, opacity, filter' : 'auto';
         var img = card.querySelector('img');
-        if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 4) {
+        if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 7) {
           img.setAttribute('src', img.getAttribute('data-src'));
           img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
