@@ -420,7 +420,7 @@
         if (u > 3) op = Math.max(0, 0.40 - 0.40 * (u - 3));
         if (u > 3.6) op = 0;
         var cw = bgCards[0].offsetWidth || (small ? 210 : 290);
-        var x = sgn * cw * 0.62 * u;
+        var x = sgn * cw * 0.46 * u;
         var y = -(small ? 14 : 22) * Math.pow(u, 1.35);
         if (reduced) { sc = 1; z = 0; ry = 0; op = i === 0 ? 1 : 0; bl = 0; x = 0; y = 0; }
         var blur = reduced ? 0 : bl;
