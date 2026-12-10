@@ -403,6 +403,7 @@
       var Rx = w * (small ? 0.15 : 0.17);
       var Ry = h * (small ? 0.03 : 0.05);
       var tilt = small ? 0.45 : 0.55;
+      spin = Math.round(progress * bgCards.length);
       var base = -spin * STEP + manual;
 
       bgCards.forEach(function (card, i) {

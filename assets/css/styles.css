@@ -769,7 +769,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
   margin:0;
   display:flex;flex-direction:column;
   transform:translate(-50%,-50%);
-  transition:opacity .3s linear, filter .3s linear;
+  transition:transform .55s cubic-bezier(.22,.61,.36,1), opacity .3s linear, filter .3s linear;
   will-change:transform,filter,opacity;
   pointer-events:none;
   opacity:0;
