@@ -234,29 +234,6 @@ em{font-style:italic}
   opacity:.32;
 }
 
-/* ---------- numbers strip ---------- */
-.strip{border-bottom:1px solid var(--ink)}
-.strip-in{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding:0 var(--pad);
-}
-.strip-in p{
-  padding:26px 22px;
-  border-left:1px solid var(--hair-15);
-}
-.strip-in p:first-child{border-left:0;padding-left:0}
-.strip-in strong{
-  display:block;
-  font-family:var(--f-disp);font-weight:700;
-  font-size:clamp(22px,2.6vw,34px);line-height:1.1;
-  letter-spacing:-.01em;
-}
-.strip-in span{
-  display:block;
-  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.18em;
-  color:var(--muted);margin-top:8px;
-}
-
 /* ---------- section head grid ---------- */
 .sec-grid{
   display:grid;grid-template-columns:190px 1fr;
@@ -464,12 +441,6 @@ em{font-style:italic}
   .hero-foot{font-size:8.5px;letter-spacing:.06em;margin-top:30px;flex-wrap:nowrap;justify-content:space-between;gap:10px}
   .hero-scroll{display:none}
 
-  .strip-in{grid-template-columns:1fr 1fr}
-  .strip-in p{padding:18px 14px;border-left:1px solid var(--hair-15);border-top:1px solid var(--hair-15)}
-  .strip-in p:nth-child(odd){border-left:0;padding-left:0}
-  .strip-in p:nth-child(-n+2){border-top:0}
-  .strip-in strong{font-size:20px}
-  .strip-in span{font-size:8.5px}
 
   .sec-grid{padding:44px var(--pad) 0}
   .sec-title{font-size:clamp(30px,9vw,44px)}
@@ -548,15 +519,6 @@ body{ font-family:var(--f-body); line-height:1.65; }
 .reveal.is-in{ opacity:1; translate:0 0; }
 
 /* children stagger inside a revealed parent */
-.strip-in p{
-  opacity:0; translate:0 16px;
-  transition:opacity .7s var(--ease-out),translate .7s var(--ease-out);
-}
-.strip-in.is-in p{ opacity:1; translate:0 0; }
-.strip-in.is-in p:nth-child(2){ transition-delay:.08s; }
-.strip-in.is-in p:nth-child(3){ transition-delay:.16s; }
-.strip-in.is-in p:nth-child(4){ transition-delay:.24s; }
-
 .atelier-copy .svc li{
   opacity:0; translate:0 18px;
   transition:opacity .75s var(--ease-out),translate .75s var(--ease-out);
@@ -626,7 +588,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
 
 /* ---------- motion off ---------- */
 @media (prefers-reduced-motion:reduce){
-  .reveal,.strip-in p,.atelier-copy .svc li{ opacity:1 !important; translate:none !important; transition:none !important; }
+  .reveal,.atelier-copy .svc li{ opacity:1 !important; translate:none !important; transition:none !important; }
   .btn::after{ display:none; }
   .btn:hover{ translate:none; scale:none; }
 }
