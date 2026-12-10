@@ -1174,19 +1174,6 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .hero-in .btn{margin-top:16px;width:100%;justify-content:center;min-height:48px}
   .hero-foot{margin-top:18px;padding:12px 0 14px;font-size:8.5px;gap:8px}
 
-  /* ---- hero option B (?hero=b): typographic first screen ---- */
-  .hero-b .hero{padding-top:18px}
-  .hero-b .collage{display:flex;justify-content:flex-end;padding:16px 0 4px;order:2}
-  .hero-b .poster{display:none}
-  .hero-b .p2{display:block;position:static;transform:none;flex:0 0 auto;width:74%;padding:5px 5px 0;box-shadow:0 12px 26px rgba(14,27,28,.14)}
-  .hero-b .p2 img{height:auto;width:100%}
-  .hero-b .p2 figcaption{font-size:8px;padding:5px 2px 6px}
-  .hero-b .hero-in{order:1;margin:0;padding:0;text-align:left}
-  .hero-b .hero-title{font-size:clamp(42px,13.2vw,66px);line-height:.9;letter-spacing:-.03em;padding-bottom:14px;border-bottom:1px solid var(--hair-30)}
-  .hero-b .hero-sub{margin-top:14px;font-size:14.5px;max-width:32ch}
-  .hero-b .hero-stats{margin-top:10px;font-size:8.5px}
-  .hero-b .hero-in .btn{margin-top:18px;width:100%;justify-content:center;min-height:48px}
-  .hero-b .hero-foot{order:3;margin-top:16px}
 }
 
 /* ==========================================================================
@@ -1236,10 +1223,9 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
 .map-card iframe{filter:saturate(.55) contrast(1.03) sepia(.10)}
 
 /* ==========================================================================
-   v59 — desktop hero: the four frames distributed, two arrangements
-   Arrangement A (default): type first, four frames in a staggered band below.
-   Arrangement B (?desk=b): two-up — four frames on the left, type on the right.
-   Mobile is untouched: everything here is min-width 761px.
+   v59 — desktop hero: the four frames distributed across the hero.
+   Type first, four frames in a staggered band below. Mobile is untouched:
+   everything here is min-width 761px.
    ========================================================================== */
 
 @media (min-width:761px){
@@ -1263,36 +1249,30 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .blk{display:none}
   .hero-foot{order:3}
 
-  /* ---- arrangement B ---- */
-  .desk-b .hero{
-    display:grid;
-    grid-template-columns:1.08fr .92fr;
-    grid-template-areas:"frames type" "foot foot";
-    align-items:center;
-    column-gap:clamp(28px,3.4vw,60px);
-    row-gap:clamp(24px,4vh,44px);
-    min-height:0;
-    padding-top:clamp(36px,5vh,64px);
-  }
-  .desk-b .collage{
-    grid-area:frames;
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:clamp(12px,1.4vw,20px);
-    margin:0;
-  }
-  .desk-b .p2{margin-top:clamp(20px,3.6vh,44px)}
-  .desk-b .p3{margin-top:0}
-  .desk-b .p4{margin-top:clamp(14px,2.6vh,32px)}
-  .desk-b .hero-in{grid-area:type;margin:0;padding:0;text-align:left}
-  .desk-b .hero-title{font-size:clamp(40px,4.5vw,66px);line-height:.98}
-  .desk-b .hero-title .line-2{margin-left:0}
-  .desk-b .hero-sub{margin-top:16px}
-  .desk-b .hero-in .btn{margin-top:22px}
-  .desk-b .hero-foot{grid-area:foot;margin-top:0}
 }
 
-/* v60 — desktop hero: keep each arrangement close to one screen */
+/* v60 — desktop hero: keep the arrangement close to one screen */
 @media (min-width:761px){
   .collage{max-width:1250px;margin-left:auto;margin-right:auto;margin-top:clamp(20px,3vh,34px)}
-  .desk-b .hero{grid-template-columns:1fr 1fr}
+}
+
+/* ==========================================================================
+   v61 — mobile hero: all four frames, in a tilted 2x2 grid, then the type
+   ========================================================================== */
+@media (max-width:760px){
+  .collage{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:10px;padding:0;
+  }
+  .poster{
+    display:block;position:static;width:auto;transform:none;
+    padding:5px 5px 0;box-shadow:0 12px 26px rgba(14,27,28,.16);
+  }
+  .poster img{width:100%;height:auto}
+  .poster figcaption{font-size:8.5px;padding:6px 2px 7px}
+  .p1{transform:rotate(-1.6deg)}
+  .p2{transform:rotate(1.4deg);margin-top:12px}
+  .p3{transform:rotate(1.2deg)}
+  .p4{transform:rotate(-1.4deg);margin-top:12px}
+  .blk{display:none}
 }
