@@ -580,7 +580,6 @@ em{font-style:italic}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .bg-scroll{height:100vh}
   .bg-card{transition:none}
   .reveal{opacity:1;transform:none;transition:none}
   .cf-slide,.cf-nav,.cf-dot,.btn,.nav a::after{transition:none}
@@ -745,10 +744,10 @@ body{ font-family:var(--f-body); line-height:1.65; }
 .brides .credit{color:rgba(244,236,219,.55)}
 .brides .credit a{color:var(--brass);border-bottom-color:rgba(201,162,75,.45)}
 
-.bg-scroll{position:relative;height:210vh}
+.bg-scroll{position:relative;padding:clamp(24px,3.5vw,54px) 0 clamp(40px,6vw,86px)}
 .bg-stage{
-  position:sticky;top:0;
-  height:100vh;
+  position:relative;
+  height:clamp(430px,64vh,660px);
   display:grid;place-items:center;
   overflow:hidden;
 }
@@ -767,7 +766,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
 }
 .bg-card{
   position:absolute;left:50%;top:50%;
-  height:clamp(340px,58vh,560px);
+  height:clamp(230px,37vh,380px);
   margin:0;
   display:flex;flex-direction:column;
   transform:translate(-50%,-50%);
@@ -792,6 +791,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
   transition:opacity .3s linear;
 }
 .bg-card.is-front img{box-shadow:0 34px 84px rgba(0,0,0,.55), 0 0 0 1px rgba(201,162,75,.5)}
+.bg-clone figcaption{display:none}
 .bg-card.is-front{pointer-events:auto}
 .bg-card.is-front figcaption{opacity:1}
 .bg-num{font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;color:var(--brass)}
@@ -977,8 +977,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
   .fs-stage{height:clamp(400px,54vh,540px)}
 }
 @media (max-width:760px){
-  .bg-scroll{height:190vh}
-  .bg-card{height:clamp(240px,38vh,340px)}
+  .bg-card{height:clamp(210px,34vh,300px)}
   .bg-arrow{width:36px;height:36px;font-size:17px}
   .bg-dot{width:18px}
   .bg-dot.is-on{width:28px}

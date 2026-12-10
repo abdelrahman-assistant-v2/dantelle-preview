@@ -381,6 +381,12 @@
   var bg = document.querySelector('[data-brides-gallery]');
   if (bg) {
     var bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
+    bgCards.slice().forEach(function (card) {
+      var cl = card.cloneNode(true);
+      cl.classList.add('bg-clone');
+      card.parentNode.appendChild(cl);
+    });
+    bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
     var bgDots = Array.prototype.slice.call(bg.querySelectorAll('.bg-dot'));
     var bgPrev = bg.querySelector('.bg-prev');
     var bgNext = bg.querySelector('.bg-next');
@@ -390,43 +396,40 @@
 
     function bgProgress() {
       var r = bg.getBoundingClientRect();
-      var range = bg.offsetHeight - window.innerHeight;
-      if (range <= 0) return 0;
-      return Math.max(0, Math.min(1, -r.top / range));
+      var vh = window.innerHeight;
+      return Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
     }
 
-    var spin = 0, spinTarget = 0, spinTicking = false;
     function bgPaint() {
       var w = bg.offsetWidth || 1200;
       var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
-      var Rx = w * (small ? 0.15 : 0.17);
-      var Ry = h * (small ? 0.03 : 0.05);
-      var tilt = small ? 0.45 : 0.55;
-      spin = reduced ? 0 : Math.round(progress * bgCards.length);
-      var base = -spin * STEP + manual;
+      var Rx = w * (small ? 0.30 : 0.26);
+      var Rz = small ? 90 : 150;
+      var base = reduced ? manual : progress * 900 + manual;
+      var best = -2, bestI = 0;
 
       bgCards.forEach(function (card, i) {
         var th = (base + i * STEP) * Math.PI / 180;
         var c0 = Math.cos(th), s0 = Math.sin(th);
         var depth = c0;                        /* 1 front, -1 back */
         var x = Rx * s0;
-        var y = -Ry * tilt * (c0 - 1);
-        var scale = 0.62 + 0.38 * Math.pow((depth + 1) / 2, 1.3);
-        var op = depth > 0.55 ? 1 : (depth < -0.15 ? 0 : Math.min(0.62, (depth + 0.15) * 0.85));
+        var z = Rz * c0;
+        var y = -(small ? 6 : 10) * (1 - c0);
+        var scale = 0.70 + 0.30 * ((depth + 1) / 2);
+        var op = depth > 0.15 ? 1 : Math.max(0, (depth + 0.55) / 0.70) * 0.92;
+        if (depth < -0.5) op = 0;
         if (reduced) op = i === 0 ? 1 : 0;
-        var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.8);
-        card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
-          'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        var blur = reduced ? 0 : Math.max(0, (0.85 - depth) * 2.2);
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
+          'rotateY(' + (-s0 * 32).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
         var im0 = card.querySelector('img');
         if (im0 && (!im0.getAttribute('src') || !(im0.complete && im0.naturalWidth))) op = 0;
         card.style.opacity = op.toFixed(2);
         card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-        card.style.zIndex = String(60 + Math.round(depth * 50));
-        var front = depth > 0.94;
-        card.classList.toggle('is-front', front);
-        card.setAttribute('aria-hidden', front ? 'false' : 'true');
-        if (front) frontIndex = i;
+        card.style.zIndex = String(100 + Math.round(depth * 100));
+        card.style.willChange = Math.abs(depth) > 0.25 ? 'transform, opacity, filter' : 'auto';
+        if (depth > best) { best = depth; bestI = i; }
         /* load only cards that are near the front */
         var img = card.querySelector('img');
         if (img && !img.getAttribute('src') && img.getAttribute('data-src') && depth > -0.35) {
@@ -434,9 +437,14 @@
           img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
       });
+      frontIndex = bestI;
+      bgCards.forEach(function (card, i) {
+        card.classList.toggle('is-front', i === frontIndex);
+        card.setAttribute('aria-hidden', i === frontIndex ? 'false' : 'true');
+      });
       bgDots.forEach(function (dot, i) {
-        dot.classList.toggle('is-on', i === frontIndex);
-        dot.setAttribute('aria-selected', i === frontIndex ? 'true' : 'false');
+        dot.classList.toggle('is-on', i === frontIndex % bgDots.length);
+        dot.setAttribute('aria-selected', i === frontIndex % bgDots.length ? 'true' : 'false');
       });
     }
 
@@ -452,7 +460,6 @@
     }
     function bgStep(dir) {
       manualTarget += dir * STEP;
-      bgSpinTo(Math.round(spinTarget));
       requestAnimationFrame(bgTick);
     }
     function bgAlignTo(i) {
@@ -460,7 +467,6 @@
       var want = -i * STEP;
       var diff = ((want - current) % 360 + 540) % 360 - 180;
       manualTarget += diff;
-      bgSpinTo(Math.round(spinTarget));
       requestAnimationFrame(bgTick);
     }
 
@@ -475,23 +481,12 @@
     bg.addEventListener('pointerup', function (e) {
       if (!bsw) return; bsw = false;
       var dx = e.clientX - bsx;
-      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; bgSpinTo(Math.round(spinTarget)); requestAnimationFrame(bgTick); }
+      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; requestAnimationFrame(bgTick); }
     });
 
     var bgTicking = false;
-    function bgSpinTick() {
-      spin += (spinTarget - spin) * 0.14;
-      if (Math.abs(spinTarget - spin) < 0.002) { spin = spinTarget; spinTicking = false; }
-      bgPaint();
-      if (spinTicking) requestAnimationFrame(bgSpinTick);
-    }
-    function bgSpinTo(t) {
-      spinTarget = t;
-      if (!spinTicking) { spinTicking = true; requestAnimationFrame(bgSpinTick); }
-    }
     function bgOnScroll() {
       progress = bgProgress();
-      bgSpinTo(Math.round(progress * bgCards.length));
       bgPaint();
       bgTicking = false;
     }
@@ -500,7 +495,7 @@
       bgTicking = true;
       requestAnimationFrame(bgOnScroll);
     }, { passive: true });
-    window.addEventListener('resize', function () { progress = bgProgress(); bgSpinTo(Math.round(progress * bgCards.length)); bgPaint(); });
+    window.addEventListener('resize', function () { progress = bgProgress(); bgPaint(); });
 
     progress = bgProgress();
     bgPaint();
