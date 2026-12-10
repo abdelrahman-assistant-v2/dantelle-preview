@@ -412,8 +412,8 @@
       var anchor = vh * 0.46 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
-      var R = cw * (small ? 1.02 : 1.05);
-      var stepY = ch * (small ? 0.20 : 0.19);
+      var R = cw * (small ? 1.12 : 1.16);
+      var stepY = ch * (small ? 0.15 : 0.14);
       var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
 
@@ -427,7 +427,7 @@
         var x = R * Math.sin(rad);
         var z = R * Math.cos(rad);
         var y = rel * stepY;
-        var sc = 0.36 + 0.64 * Math.pow(c, 1.4);
+        var sc = 0.34 + 0.66 * Math.pow(c, 1.3);
         var op = 0.04 + 0.96 * Math.pow(c, 2.2);
         var bl = (1 - c) * (small ? 3.4 : 4.4);
         if (reduced) {
