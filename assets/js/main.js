@@ -253,11 +253,29 @@
       v.load();
     }
 
+    var fsStageEl = fs.querySelector('.fs-stage');
+    var fsSmall = window.matchMedia('(max-width:760px)');
+
     function paint() {
+      var w = fsSlides[0] ? fsSlides[0].offsetWidth : 0;
+      var step = w * (fsSmall.matches ? 0.84 : 0.8);
       fsSlides.forEach(function (slide, i) {
-        var d = (i - fsIndex + fsTotal) % fsTotal;
+        var d = i - fsIndex;
+        if (d > fsTotal / 2) d -= fsTotal;
+        if (d < -fsTotal / 2) d += fsTotal;
+        var ad = Math.abs(d);
+        var near = Math.min(ad, 1);
+        var far = Math.max(Math.min(ad, 2) - 1, 0);
+        var scale = 1 - 0.16 * near - 0.08 * far;
+        var blur = 3.6 * near + 4.5 * far;
+        var op = ad === 0 ? 1 : (ad === 1 ? 0.62 : Math.max(0, 0.4 - (ad - 1) * 0.3));
+        slide.style.transform =
+          'translateX(-50%) translateX(' + (d * step).toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        slide.style.filter = reduced ? 'none'
+          : 'blur(' + blur.toFixed(2) + 'px) brightness(' + (1 - 0.16 * near).toFixed(2) + ')';
+        slide.style.opacity = op.toFixed(2);
+        slide.style.zIndex = String(20 - Math.round(ad));
         slide.classList.toggle('is-active', i === fsIndex);
-        slide.classList.toggle('is-before', i !== fsIndex && d > fsTotal / 2);
         slide.setAttribute('aria-hidden', i === fsIndex ? 'false' : 'true');
       });
       fsDots.forEach(function (dot, i) {
@@ -353,6 +371,7 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stopTimer(); else startTimer();
     });
+    window.addEventListener('resize', function () { paint(); });
 
     paint();
     startTimer();
