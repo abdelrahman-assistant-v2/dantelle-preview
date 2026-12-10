@@ -393,6 +393,9 @@
     var bgPrev = bg.querySelector('.bg-prev');
     var bgNext = bg.querySelector('.bg-next');
     var bgNav = bg.querySelector('.bg-nav');
+    var bgCaption = bg.querySelector('.bg-caption');
+    var bgCapNum = bg.querySelector('[data-bg-num]');
+    var bgCapTxt = bg.querySelector('[data-bg-cap]');
     var bgGlow = bg.querySelector('.bg-glow');
     var bgTotal = bgCards.length;
     var STEP = 360 / bgTotal;
@@ -409,7 +412,7 @@
       var small = window.innerWidth <= 760;
       var vh = window.innerHeight || 800;
       var r = bg.getBoundingClientRect();
-      var anchor = vh * 0.46 - r.top;
+      var anchor = (vh - (small ? 108 : 128)) * 0.5 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
       var R = cw * (small ? 1.12 : 1.16);
@@ -457,6 +460,14 @@
         dot.setAttribute('aria-selected', i === frontIndex % bgDots.length ? 'true' : 'false');
       });
       if (bgNav) bgNav.style.transform = 'translateY(' + (vh - r.top - (small ? 54 : 66)).toFixed(1) + 'px)';
+      if (bgCaption) {
+        bgCaption.style.transform = 'translateX(-50%) translateY(' + (vh - r.top - (small ? 104 : 118)).toFixed(1) + 'px)';
+        var fcard = bgCards[frontIndex];
+        var fn = fcard && fcard.querySelector('.bg-num');
+        var fc = fcard && fcard.querySelector('.bg-cap');
+        if (bgCapNum && fn) bgCapNum.textContent = fn.textContent;
+        if (bgCapTxt && fc) bgCapTxt.textContent = fc.textContent;
+      }
       if (bgGlow) bgGlow.style.transform = 'translate(-50%,-50%) translateY(' + anchor.toFixed(1) + 'px)';
     }
 
@@ -475,7 +486,7 @@
       requestAnimationFrame(bgTick);
     }
     function bgAlignTo(i) {
-      var current = progress * 6 + manualTarget;
+      var current = progress * 9 + manualTarget;
       var want = Math.round(current) + i - ((Math.round(current) % bgTotal) + bgTotal) % bgTotal;
       var diff = want - current;
       manualTarget += diff;
