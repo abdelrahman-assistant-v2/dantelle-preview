@@ -141,6 +141,19 @@
      their own speeds. Transform only, so nothing in the page flow ever moves. ---- */
   var hero = document.querySelector('.hero');
   var driftCols = Array.prototype.slice.call(document.querySelectorAll('.bw-col'));
+  /* the columns' document-space box is cached, so the scroll frame never has to
+     force a layout just to find out where they are */
+  var colGeom = [];
+  function measureCols() {
+    var sy = window.scrollY || window.pageYOffset || 0;
+    colGeom = driftCols.map(function (col) {
+      var r = col.getBoundingClientRect();
+      return { top: r.top + sy, height: r.height };
+    });
+  }
+  measureCols();
+  window.addEventListener('load', measureCols);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measureCols); }
   var posters = Array.prototype.slice.call(document.querySelectorAll('.poster'));
   var wide = window.matchMedia('(min-width:761px)');
   var driftQueued = false;
@@ -165,9 +178,11 @@
     }
 
     driftCols.forEach(function (col, i) {
-      var r = col.getBoundingClientRect();
-      if (r.bottom < -260 || r.top > vh + 260) return;
-      var p = (r.top + r.height / 2 - vh / 2) / vh;
+      var g = colGeom[i];
+      if (!g) return;
+      var top = g.top - y;
+      if (top + g.height < -260 || top > vh + 260) return;
+      var p = (top + g.height / 2 - vh / 2) / vh;
       var amp = wide.matches ? [26, -18, 30, -22][i % 4] : [7, -5, 8, -6][i % 4];
       col.style.translate = '0 ' + (p * amp).toFixed(1) + 'px';
     });
@@ -180,7 +195,7 @@
       window.requestAnimationFrame(driftFrame);
     };
     window.addEventListener('scroll', queueDrift, { passive: true });
-    window.addEventListener('resize', queueDrift);
+    window.addEventListener('resize', function () { measureCols(); queueDrift(); });
     driftFrame();
   }
 

@@ -1290,3 +1290,23 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
 @media (max-width:400px){
   .brand{font-size:16px;letter-spacing:.14em}
 }
+
+/* ==========================================================================
+   v69 — the details strip eases again
+   The v66 reveal block re-declared `transition` on .det-item, which wiped the
+   flex-grow transition from the v14 accordion: the panels snapped between
+   widths in a single frame instead of easing. flex-grow is back in the list,
+   with its own 0s delay so the reveal stagger never slows a hover. The
+   brightness filter is gone too — it repainted the whole photo on every frame
+   of the resize — and layout containment keeps the reflow inside the panel.
+   ========================================================================== */
+.det-item.reveal{
+  contain:layout paint;
+  transition:opacity .95s var(--m-ease), translate .95s var(--m-ease),
+             scale 1.05s var(--m-ease), rotate 1.05s var(--m-ease),
+             flex-grow .7s var(--ease-out);
+}
+.det-item.reveal:nth-child(2){ transition-delay:.12s,.12s,.12s,.12s,0s; }
+.det-item.reveal:nth-child(3){ transition-delay:.24s,.24s,.24s,.24s,0s; }
+.det-item img{ transition:scale .8s var(--m-ease); }
+.det-item:hover img{ filter:none; }
