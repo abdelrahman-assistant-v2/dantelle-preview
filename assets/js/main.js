@@ -409,11 +409,11 @@
       var small = window.innerWidth <= 760;
       var vh = window.innerHeight || 800;
       var r = bg.getBoundingClientRect();
-      var anchor = vh * 0.5 - r.top;
+      var anchor = vh * 0.46 - r.top;
       var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
-      var R = cw * (small ? 0.80 : 0.72);
-      var stepY = ch * (small ? 0.26 : 0.24);
+      var R = cw * (small ? 1.02 : 1.05);
+      var stepY = ch * (small ? 0.20 : 0.19);
       var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
 
@@ -427,7 +427,7 @@
         var x = R * Math.sin(rad);
         var z = R * Math.cos(rad);
         var y = rel * stepY;
-        var sc = 0.42 + 0.58 * Math.pow(c, 1.5);
+        var sc = 0.36 + 0.64 * Math.pow(c, 1.4);
         var op = 0.04 + 0.96 * Math.pow(c, 2.2);
         var bl = (1 - c) * (small ? 3.4 : 4.4);
         if (reduced) {
