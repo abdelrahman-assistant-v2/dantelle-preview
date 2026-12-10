@@ -1234,3 +1234,59 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
 
 /* v56 — tone the map down so it sits inside the brand palette */
 .map-card iframe{filter:saturate(.55) contrast(1.03) sepia(.10)}
+
+/* ==========================================================================
+   v59 — desktop hero: the four frames distributed, two arrangements
+   Arrangement A (default): type first, four frames in a staggered band below.
+   Arrangement B (?desk=b): two-up — four frames on the left, type on the right.
+   Mobile is untouched: everything here is min-width 761px.
+   ========================================================================== */
+
+@media (min-width:761px){
+  /* ---- arrangement A ---- */
+  .hero{min-height:0;padding-top:clamp(40px,6vh,72px)}
+  .hero-in{order:1;margin:0;padding:0 clamp(0px,2vw,40px);text-align:center}
+  .hero-title{font-size:clamp(52px,8.6vw,132px)}
+  .collage{
+    position:static;order:2;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(14px,1.8vw,26px);
+    align-items:start;
+    margin:clamp(26px,4vh,48px) 0 0;
+  }
+  .poster{position:static;transform:none;width:auto}
+  .poster img{width:100%;height:auto}
+  .p1{margin-top:0}
+  .p2{margin-top:clamp(18px,3.6vh,42px)}
+  .p3{margin-top:clamp(6px,1.4vh,16px)}
+  .p4{margin-top:clamp(26px,5vh,56px)}
+  .blk{display:none}
+  .hero-foot{order:3}
+
+  /* ---- arrangement B ---- */
+  .desk-b .hero{
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    grid-template-areas:"frames type" "foot foot";
+    align-items:center;
+    column-gap:clamp(28px,3.4vw,60px);
+    row-gap:clamp(24px,4vh,44px);
+    min-height:0;
+    padding-top:clamp(36px,5vh,64px);
+  }
+  .desk-b .collage{
+    grid-area:frames;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(12px,1.4vw,20px);
+    margin:0;
+  }
+  .desk-b .p2{margin-top:clamp(20px,3.6vh,44px)}
+  .desk-b .p3{margin-top:0}
+  .desk-b .p4{margin-top:clamp(14px,2.6vh,32px)}
+  .desk-b .hero-in{grid-area:type;margin:0;padding:0;text-align:left}
+  .desk-b .hero-title{font-size:clamp(40px,4.5vw,66px);line-height:.98}
+  .desk-b .hero-title .line-2{margin-left:0}
+  .desk-b .hero-sub{margin-top:16px}
+  .desk-b .hero-in .btn{margin-top:22px}
+  .desk-b .hero-foot{grid-area:foot;margin-top:0}
+}
