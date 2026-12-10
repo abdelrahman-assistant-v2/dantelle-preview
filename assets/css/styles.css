@@ -1231,3 +1231,6 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .appt-duo{grid-template-columns:1fr;gap:16px;max-width:640px}
   .map-card .map-frame{flex:0 0 auto;height:240px;min-height:0}
 }
+
+/* v56 — tone the map down so it sits inside the brand palette */
+.map-card iframe{filter:saturate(.55) contrast(1.03) sepia(.10)}
