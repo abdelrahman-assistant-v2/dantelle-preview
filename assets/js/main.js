@@ -230,5 +230,41 @@
     drift();
   }
 
+
+  /* ---- films: one reel at a time, poster until it is asked for ---- */
+  var films = Array.prototype.slice.call(document.querySelectorAll('[data-film]'));
+  if (films.length) {
+    var stopAll = function (except) {
+      films.forEach(function (f) {
+        if (f === except) return;
+        var v = f.querySelector('.film-video');
+        if (!v) return;
+        v.pause();
+        f.classList.remove('is-playing');
+      });
+    };
+    films.forEach(function (film) {
+      var video = film.querySelector('.film-video');
+      var btn = film.querySelector('.film-play');
+      if (!video) return;
+      var toggle = function () {
+        if (video.paused) {
+          stopAll(film);
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+          film.classList.add('is-playing');
+        } else {
+          video.pause();
+          film.classList.remove('is-playing');
+        }
+      };
+      if (btn) btn.addEventListener('click', toggle);
+      video.addEventListener('click', toggle);
+      video.addEventListener('ended', function () {
+        film.classList.remove('is-playing');
+      });
+    });
+  }
+
   onScroll();
 })();

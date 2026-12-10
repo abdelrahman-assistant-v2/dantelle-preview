@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=12">
+<link rel="stylesheet" href="assets/css/styles.css?v=13">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -25,8 +25,10 @@
   <div class="head-in">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&#10022;</span> DANTELLE</a>
     <nav class="nav" aria-label="Site sections">
-      <a href="#the-atelier">THE ATELIER</a>
       <a href="#our-work">OUR WORK</a>
+      <a href="#the-brides">THE BRIDES</a>
+      <a href="#the-films">THE FILMS</a>
+      <a href="#the-atelier">THE ATELIER</a>
       <a href="#appointments">APPOINTMENTS</a>
     </nav>
     <div class="head-right">
@@ -149,11 +151,169 @@
     </div>
   </section>
 
+
+  <!-- ============ the brides: photo grid ============ -->
+  <section class="brides" id="the-brides">
+    <div class="sec-grid">
+      <div class="sec-aside reveal">
+        <p class="eyebrow">&sect; 02</p>
+        <p class="eyebrow">THE BRIDES</p>
+      </div>
+      <div class="sec-body">
+        <h2 class="sec-title reveal">Brides who <em>wore Dantelle.</em></h2>
+        <p class="sec-note reveal">From the gallery&rsquo;s own Instagram &mdash; real brides, real fittings, no stock photos.</p>
+      </div>
+    </div>
+
+    <div class="bride-grid">
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/bride-red-room.webp" width="1000" height="1333" decoding="async"
+             alt="Bride in a fitted lace gown with a long train, against a deep red wall">
+        <figcaption><span class="bg-num">01</span><span class="bg-cap">The train, in full</span></figcaption>
+      </figure>
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/the-staircase.webp" width="1000" height="1333" decoding="async"
+             alt="Bride seated on a staircase in a voluminous tulle gown with a long veil">
+        <figcaption><span class="bg-num">02</span><span class="bg-cap">The staircase</span></figcaption>
+      </figure>
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/lace-sleeves.webp" width="1000" height="1333" decoding="async"
+             alt="Bride in a long-sleeved lace gown with a soft veil, seated outdoors">
+        <figcaption><span class="bg-num">03</span><span class="bg-cap">Lace sleeves</span></figcaption>
+      </figure>
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/bouquet.webp" width="1000" height="1333" decoding="async"
+             alt="Bride in a lace gown holding a white bouquet">
+        <figcaption><span class="bg-num">04</span><span class="bg-cap">The bouquet</span></figcaption>
+      </figure>
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/under-the-arch.webp" width="1000" height="1333" decoding="async"
+             alt="Bride raising her bouquet under a flower arch">
+        <figcaption><span class="bg-num">05</span><span class="bg-cap">Under the arch</span></figcaption>
+      </figure>
+      <figure class="bg-item reveal">
+        <img src="assets/img/ig/on-the-form.webp" width="1000" height="1333" decoding="async"
+             alt="A Dantelle gown on the fitting form, train spread out">
+        <figcaption><span class="bg-num">06</span><span class="bg-cap">On the form</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="credit reveal">Photography from <a href="https://www.instagram.com/dantelle.wedding.gallery/" target="_blank" rel="noopener">@dantelle.wedding.gallery</a></p>
+  </section>
+
+  <!-- ============ the films: reels ============ -->
+  <section class="films" id="the-films">
+    <div class="films-head">
+      <div class="sec-grid films-grid">
+        <div class="sec-aside reveal">
+          <p class="eyebrow">&sect; 03</p>
+          <p class="eyebrow">THE FILMS</p>
+        </div>
+        <div class="sec-body">
+          <h2 class="sec-title inv reveal">Six reels, <em>one aisle.</em></h2>
+          <p class="sec-note inv reveal">Filmed in the gallery and at the weddings &mdash; tap a frame to play.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="film-rail">
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/the-arch.webp" width="640" height="1138"
+                 aria-label="Bride walking under a flower arch">
+            <source src="assets/vid/ig/the-arch.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: The arch"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">01</span><span class="bg-cap">The arch</span></figcaption>
+      </figure>
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/room-of-mirrors.webp" width="640" height="1138"
+                 aria-label="Bride reflected in the gallery mirrors">
+            <source src="assets/vid/ig/room-of-mirrors.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: Room of mirrors"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">02</span><span class="bg-cap">Room of mirrors</span></figcaption>
+      </figure>
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/by-the-fire.webp" width="640" height="1138"
+                 aria-label="Bride by the fireplace in a full gown">
+            <source src="assets/vid/ig/by-the-fire.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: By the fire"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">03</span><span class="bg-cap">By the fire</span></figcaption>
+      </figure>
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/the-fitting.webp" width="640" height="1138"
+                 aria-label="Fitting session in the gallery">
+            <source src="assets/vid/ig/the-fitting.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: The fitting"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">04</span><span class="bg-cap">The fitting</span></figcaption>
+      </figure>
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/portrait-in-white.webp" width="640" height="1138"
+                 aria-label="Portrait of a bride in white">
+            <source src="assets/vid/ig/portrait-in-white.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: Portrait in white"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">05</span><span class="bg-cap">Portrait in white</span></figcaption>
+      </figure>
+      <figure class="film reveal" data-film>
+        <div class="film-frame">
+          <video class="film-video" preload="none" playsinline muted loop
+                 poster="assets/vid/ig/window-seat.webp" width="640" height="1138"
+                 aria-label="Bride seated by the window">
+            <source src="assets/vid/ig/window-seat.mp4" type="video/mp4">
+          </video>
+          <button class="film-play" type="button" aria-label="Play film: Window seat"><span aria-hidden="true">&#9658;</span></button>
+        </div>
+        <figcaption><span class="bg-num">06</span><span class="bg-cap">Window seat</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="credit credit-inv reveal">Film from <a href="https://www.instagram.com/dantelle.wedding.gallery/" target="_blank" rel="noopener">@dantelle.wedding.gallery</a></p>
+  </section>
+
+  <!-- ============ the details ============ -->
+  <section class="details" id="the-details">
+    <div class="det-in">
+      <div class="det-copy reveal">
+        <p class="eyebrow">&sect; 04 &middot; THE DETAILS</p>
+        <h2 class="sec-title">It is the <em>close-up</em> that gives it away.</h2>
+        <p class="det-body">Hand-set lace, a covered button, the fall of a train. Every gown is checked stitch by stitch before it leaves the gallery &mdash; and refitted to you until it sits exactly where it should.</p>
+        <ul class="det-list">
+          <li><span>01</span><p><strong>Lace &amp; beadwork</strong> Hand-finished sleeves, bodices and veils, inspected in daylight.</p></li>
+          <li><span>02</span><p><strong>The fitting</strong> Measured and adjusted in a private session, one bride at a time.</p></li>
+          <li><span>03</span><p><strong>The last look</strong> Train, veil and buttons checked before the gown leaves with you.</p></li>
+        </ul>
+      </div>
+      <div class="det-strip">
+        <figure class="det-item reveal"><img src="assets/img/ig/lace-detail.webp" width="900" height="1100" decoding="async" alt="Close-up of lace and beading on a Dantelle gown"><figcaption>Lace</figcaption></figure>
+        <figure class="det-item reveal"><img src="assets/img/ig/sleeve-detail.webp" width="900" height="1100" decoding="async" alt="Close-up of an embroidered sleeve on a Dantelle gown"><figcaption>Sleeve</figcaption></figure>
+        <figure class="det-item reveal"><img src="assets/img/ig/train-detail.webp" width="900" height="1100" decoding="async" alt="Close-up of the train of a Dantelle gown"><figcaption>Train</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ the atelier ============ -->
   <section class="atelier" id="the-atelier">
     <div class="atelier-in">
       <div class="atelier-copy reveal">
-        <p class="eyebrow">&sect; 02 &middot; THE ATELIER</p>
+        <p class="eyebrow">&sect; 05 &middot; THE ATELIER</p>
         <h2 class="sec-title inv">The <em>Atelier</em></h2>
         <p class="atelier-lead">The gown is rented &mdash; and fitted to you in a private fitting.</p>
         <p class="atelier-body">Dantelle is a bridal gallery in Nasr City, Cairo. We choose every gown by hand, and every detail tells a story.</p>
@@ -192,7 +352,7 @@
   <!-- ============ appointments: the ticket ============ -->
   <section class="appt" id="appointments">
     <div class="appt-head reveal">
-      <p class="eyebrow">&sect; 03 &middot; APPOINTMENTS</p>
+      <p class="eyebrow">&sect; 06 &middot; APPOINTMENTS</p>
       <h2 class="sec-title">Tear <em>here.</em></h2>
       <p class="appt-sub">Appointments only &mdash; we take one bride per time slot.</p>
     </div>
@@ -225,8 +385,10 @@
     </div>
     <div class="foot-col">
       <p class="foot-lab">GALLERY</p>
-      <a href="#the-atelier">THE ATELIER</a>
       <a href="#our-work">OUR WORK</a>
+      <a href="#the-brides">THE BRIDES</a>
+      <a href="#the-films">THE FILMS</a>
+      <a href="#the-atelier">THE ATELIER</a>
       <a href="#appointments">APPOINTMENTS</a>
     </div>
     <div class="foot-col">
@@ -237,10 +399,11 @@
     <div class="foot-col foot-end">
       <p class="foot-note">Proposed design &mdash; not the official site</p>
       <p class="foot-line">EVERY STITCH TELLS A STORY</p>
+      <p class="foot-line foot-credit">Photos &amp; film: <a href="https://www.instagram.com/dantelle.wedding.gallery/" target="_blank" rel="noopener">@dantelle.wedding.gallery</a></p>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=12" defer></script>
+<script src="assets/js/main.js?v=13" defer></script>
 </body>
 </html>

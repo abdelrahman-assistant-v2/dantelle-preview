@@ -740,3 +740,168 @@ body{ font-family:var(--f-body); line-height:1.65; }
 /* ---------- services list: Latin copy reads left to right ---------- */
 .svc li{ direction:ltr; text-align:left; }
 .svc li > div{ text-align:left; }
+
+/* ==========================================================================
+   v13 — Instagram edition: the brides, the films, the details
+   Same palette, same type scale, same reveal system.
+   ========================================================================== */
+
+/* ---------- the brides: editorial photo grid ---------- */
+.brides{padding-bottom:clamp(40px,5vw,64px)}
+.bride-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  padding:clamp(28px,3.4vw,46px) var(--pad) 0;
+}
+.bg-item{
+  position:relative;
+  margin:0;
+  background:var(--paper);
+  border:1px solid var(--hair-15);
+  padding:6px 6px 0;
+  overflow:hidden;
+}
+.bg-item img{
+  width:100%;height:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  transition:scale .8s var(--ease-out), filter .5s ease;
+}
+.bg-tall img{aspect-ratio:4/6.6}
+.bg-item:hover img{scale:1.035}
+.bg-item figcaption{
+  display:flex;align-items:baseline;gap:8px;
+  padding:9px 2px 10px;
+  border-top:1px solid var(--hair-15);
+  margin-top:6px;
+}
+.bg-num{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.2em;color:var(--brass-d);
+}
+.bg-cap{
+  font-family:var(--f-body);font-size:12px;letter-spacing:.01em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.credit{
+  padding:18px var(--pad) 0;
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);
+}
+.credit a{color:var(--brass-d);border-bottom:1px solid var(--hair-30)}
+.credit a:hover{color:var(--ink)}
+.credit-inv{color:rgba(244,236,219,.6);padding-top:22px}
+.credit-inv a{color:var(--brass)}
+
+/* staggered reveal inside the grid */
+.bride-grid .reveal:nth-child(2){transition-delay:.06s}
+.bride-grid .reveal:nth-child(3){transition-delay:.12s}
+.bride-grid .reveal:nth-child(4){transition-delay:.18s}
+.bride-grid .reveal:nth-child(5){transition-delay:.08s}
+.bride-grid .reveal:nth-child(6){transition-delay:.14s}
+.bride-grid .reveal:nth-child(7){transition-delay:.2s}
+.bride-grid .reveal:nth-child(8){transition-delay:.26s}
+
+/* ---------- the films ---------- */
+.films{
+  background:var(--deep);color:var(--vellum);
+  margin-top:clamp(44px,5.4vw,72px);
+  padding-bottom:clamp(30px,3.4vw,44px);
+}
+.films-grid{padding-top:clamp(48px,6vw,84px)}
+.films .sec-aside{border-right-color:var(--hair-inv)}
+.films .eyebrow{color:var(--brass)}
+.sec-note.inv{color:rgba(244,236,219,.7)}
+.film-rail{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(190px,1fr);
+  gap:14px;
+  padding:clamp(26px,3vw,40px) var(--pad) 0;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+}
+.film{margin:0;scroll-snap-align:start}
+.film-frame{
+  position:relative;
+  aspect-ratio:9/16;
+  background:#0a1414;
+  border:1px solid var(--hair-inv);
+  overflow:hidden;
+}
+.film-video{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+}
+.film-play{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  border:0;background:transparent;cursor:pointer;
+  color:var(--vellum);
+}
+.film-play span{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(14,27,28,.55);
+  border:1px solid rgba(244,236,219,.6);
+  font-size:14px;line-height:1;
+  backdrop-filter:blur(3px);
+  transition:background .25s ease,scale .25s var(--ease-out),opacity .3s ease;
+}
+.film-play:hover span{background:var(--brass);color:var(--ink);border-color:var(--brass);scale:1.06}
+.film.is-playing .film-play{opacity:0;pointer-events:none}
+.film figcaption{
+  display:flex;align-items:baseline;gap:8px;
+  padding:12px 2px 0;
+}
+.film figcaption .bg-num{color:var(--brass)}
+.film figcaption .bg-cap{color:rgba(244,236,219,.86)}
+
+/* ---------- the details ---------- */
+.details{padding:clamp(48px,6vw,84px) var(--pad)}
+.det-in{display:grid;grid-template-columns:6fr 5fr;gap:clamp(28px,4vw,64px);align-items:start}
+.det-copy .sec-title{font-size:clamp(32px,4.4vw,64px)}
+.det-body{
+  font-family:var(--f-body);font-size:15px;line-height:1.75;
+  color:var(--muted);margin-top:20px;max-width:44ch;
+}
+.det-list{margin-top:clamp(24px,3vw,36px);border-top:1px solid var(--hair-30)}
+.det-list li{
+  display:grid;grid-template-columns:34px 1fr;gap:10px;
+  padding:16px 0;border-bottom:1px solid var(--hair-15);
+}
+.det-list span{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--brass-d);padding-top:4px}
+.det-list strong{font-family:var(--f-body);font-weight:600;font-size:15px;color:var(--ink)}
+.det-list p{font-family:var(--f-body);font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:4px}
+.det-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.det-item{margin:0;background:var(--paper);border:1px solid var(--hair-15);padding:5px 5px 0}
+.det-item img{width:100%;aspect-ratio:9/11;object-fit:cover}
+.det-item figcaption{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);
+  padding:7px 2px 8px;border-top:1px solid var(--hair-15);margin-top:5px;
+}
+.foot-credit{margin-top:10px}
+.foot-credit a{color:var(--brass)}
+
+@media (max-width:1200px){
+  .bride-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:980px){
+  .det-in{grid-template-columns:1fr}
+  .det-strip{order:2}
+  .film-rail{grid-auto-columns:minmax(160px,34%)}
+}
+@media (max-width:760px){
+  .bride-grid{grid-template-columns:1fr 1fr;gap:10px;padding-top:24px}
+  .bg-item figcaption{padding:7px 1px 8px}
+  .bg-cap{font-size:11px}
+  .films-grid{padding-top:40px}
+  .film-rail{grid-auto-columns:62%;gap:10px;padding-top:22px}
+  .details{padding:44px var(--pad)}
+  .det-strip{grid-template-columns:repeat(3,1fr);gap:7px}
+  .det-item figcaption{font-size:8px;letter-spacing:.1em}
+  .credit{font-size:8.5px}
+}
