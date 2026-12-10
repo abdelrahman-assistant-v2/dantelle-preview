@@ -377,7 +377,7 @@
     startTimer();
   }
 
-  /* ---- brides: scroll-driven cylindrical carousel ---- */
+  /* ---- brides: scroll-driven vertical helix ---- */
   var bg = document.querySelector('[data-brides-gallery]');
   if (bg) {
     var bgCards = Array.prototype.slice.call(bg.querySelectorAll('.bg-card'));
@@ -390,6 +390,8 @@
     var bgDots = Array.prototype.slice.call(bg.querySelectorAll('.bg-dot'));
     var bgPrev = bg.querySelector('.bg-prev');
     var bgNext = bg.querySelector('.bg-next');
+    var bgNav = bg.querySelector('.bg-nav');
+    var bgGlow = bg.querySelector('.bg-glow');
     var bgTotal = bgCards.length;
     var STEP = 360 / bgTotal;
     var manual = 0, manualTarget = 0, progress = 0, frontIndex = 0;
@@ -397,51 +399,51 @@
     function bgProgress() {
       var r = bg.getBoundingClientRect();
       var vh = window.innerHeight;
-      return Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+      var span = Math.max(1, r.height - vh);
+      return Math.max(0, Math.min(1, (vh - r.top) / span));
     }
 
     function bgPaint() {
-      var w = bg.offsetWidth || 1200;
-      var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
-      var Rx = w * (small ? 0.31 : 0.27);
-      var Rz = small ? 90 : 150;
-      var base = reduced ? manual : progress * 900 + manual;
-      var best = -2, bestI = 0;
+      var vh = window.innerHeight || 800;
+      var r = bg.getBoundingClientRect();
+      var anchor = vh * 0.5 - r.top;
+      var cw = bgCards[0].offsetWidth || (small ? 200 : 280);
+      var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
+      var R = cw * (small ? 0.92 : 0.86);
+      var stepY = ch * (small ? 0.42 : 0.46);
+      var spin = reduced ? manual : progress * 6 + manual;
 
       bgCards.forEach(function (card, i) {
-        var a = ((base + i * STEP) % 360 + 540) % 360 - 180;   /* -180..180 from the front */
-        var u = Math.abs(a) / 60;                              /* 0 front, 1 next, 2 behind it */
-        var sgn = a < 0 ? -1 : 1;
-        var sc, z, ry, op, bl;
-        if (u <= 1) { sc = 1.00 - 0.14 * u; z = -180 * u; ry = 38 * u; op = 1.00 - 0.10 * u; bl = 1.2 * u; }
-        else if (u <= 2) { sc = 0.86 - 0.16 * (u - 1); z = -180 - 160 * (u - 1); ry = 38 + 17 * (u - 1); op = 0.90 - 0.25 * (u - 1); bl = 1.2 + 1.2 * (u - 1); }
-        else { sc = 0.70 - 0.10 * (u - 2); z = -340 - 130 * (u - 2); ry = 55 + 10 * (u - 2); op = 0.65 - 0.25 * (u - 2); bl = 2.4 + 1.1 * (u - 2); }
-        if (u > 3) op = Math.max(0, 0.40 - 0.40 * (u - 3));
-        if (u > 3.6) op = 0;
-        var cw = bgCards[0].offsetWidth || (small ? 210 : 290);
-        var x = sgn * cw * 0.56 * u;
-        var y = -(small ? 14 : 22) * Math.pow(u, 1.35);
-        if (reduced) { sc = 1; z = 0; ry = 0; op = i === 0 ? 1 : 0; bl = 0; x = 0; y = 0; }
-        var blur = reduced ? 0 : bl;
-        card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
-          'rotateY(' + (-sgn * ry).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
-        var im0 = card.querySelector('img');
-        if (im0 && (!im0.getAttribute('src') || !(im0.complete && im0.naturalWidth))) op = 0;
+        var raw = i + spin;
+        var s = ((raw % bgTotal) + bgTotal) % bgTotal;
+        var rel = s > bgTotal / 2 ? s - bgTotal : s;
+        var th = rel * STEP;
+        var rad = th * Math.PI / 180;
+        var c = (Math.cos(rad) + 1) / 2;
+        var x = R * Math.sin(rad);
+        var z = R * Math.cos(rad);
+        var y = rel * stepY;
+        var sc = 0.55 + 0.45 * c;
+        var op = 0.10 + 0.90 * c;
+        var bl = (1 - c) * (small ? 3.4 : 4.4);
+        if (reduced) {
+          sc = 1; op = i === 0 ? 1 : 0; bl = 0; x = 0; z = 0; y = 0;
+        }
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + (anchor + y).toFixed(1) + 'px,' + z.toFixed(1) + 'px) ' +
+          'rotateY(' + (-th * 0.85).toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
         card.style.opacity = op.toFixed(2);
-        card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
-        card.style.zIndex = String(1000 - Math.round(u * 120));
-        card.style.willChange = u < 1.2 ? 'transform, opacity, filter' : 'auto';
-        var depth = -u;
-        if (depth > best) { best = depth; bestI = i; }
-        /* load only cards that are near the front */
+        card.style.filter = bl > 0.05 ? 'blur(' + bl.toFixed(2) + 'px)' : 'none';
+        card.style.zIndex = String(1000 + Math.round(z));
+        card.style.willChange = Math.abs(rel) < 2 ? 'transform, opacity, filter' : 'auto';
         var img = card.querySelector('img');
-        if (img && !img.getAttribute('src') && img.getAttribute('data-src') && depth > -0.35) {
+        if (img && !img.getAttribute('src') && img.getAttribute('data-src') && Math.abs(rel) < 3) {
           img.setAttribute('src', img.getAttribute('data-src'));
           img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
+        if (i < bgTotal / 2 && Math.abs(rel) < 0.5) frontIndex = i;
       });
-      frontIndex = bestI;
+
       bgCards.forEach(function (card, i) {
         card.classList.toggle('is-front', i === frontIndex);
         card.setAttribute('aria-hidden', i === frontIndex ? 'false' : 'true');
@@ -450,11 +452,13 @@
         dot.classList.toggle('is-on', i === frontIndex % bgDots.length);
         dot.setAttribute('aria-selected', i === frontIndex % bgDots.length ? 'true' : 'false');
       });
+      if (bgNav) bgNav.style.transform = 'translateY(' + (anchor + ch * 0.5 + (small ? 54 : 76)).toFixed(1) + 'px)';
+      if (bgGlow) bgGlow.style.transform = 'translate(-50%,-50%) translateY(' + anchor.toFixed(1) + 'px)';
     }
 
     function bgTick() {
-      if (Math.abs(manualTarget - manual) > 0.1) {
-        manual += (manualTarget - manual) * 0.14;
+      if (Math.abs(manualTarget - manual) > 0.01) {
+        manual += (manualTarget - manual) * 0.16;
         bgPaint();
         requestAnimationFrame(bgTick);
       } else if (manual !== manualTarget) {
@@ -463,13 +467,13 @@
       }
     }
     function bgStep(dir) {
-      manualTarget += dir * STEP;
+      manualTarget += dir;
       requestAnimationFrame(bgTick);
     }
     function bgAlignTo(i) {
-      var current = progress * 900 + manualTarget;
-      var want = -i * STEP;
-      var diff = ((want - current) % 360 + 540) % 360 - 180;
+      var current = progress * 6 + manualTarget;
+      var want = Math.round(current) + i - ((Math.round(current) % bgTotal) + bgTotal) % bgTotal;
+      var diff = want - current;
       manualTarget += diff;
       requestAnimationFrame(bgTick);
     }
@@ -480,12 +484,12 @@
       dot.addEventListener('click', function () { bgAlignTo(i); });
     });
 
-    var bsw = false, bsx = 0;
-    bg.addEventListener('pointerdown', function (e) { if (e.button) return; bsx = e.clientX; bsw = true; });
+    var bsw = false, bsy = 0;
+    bg.addEventListener('pointerdown', function (e) { if (e.button) return; bsy = e.clientY; bsw = true; });
     bg.addEventListener('pointerup', function (e) {
       if (!bsw) return; bsw = false;
-      var dx = e.clientX - bsx;
-      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; requestAnimationFrame(bgTick); }
+      var dy = e.clientY - bsy;
+      if (Math.abs(dy) > 44) { manualTarget += dy < 0 ? 1 : -1; requestAnimationFrame(bgTick); }
     });
 
     var bgTicking = false;
