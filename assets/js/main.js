@@ -80,6 +80,24 @@
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
     reveals.forEach(function (el) { io.observe(el); });
   }
+  /* the seam between sections draws itself in as it passes */
+  var stitches = Array.prototype.slice.call(document.querySelectorAll('.stitch'));
+  if (stitches.length) {
+    if (reduced || !('IntersectionObserver' in window)) {
+      stitches.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            sio.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      stitches.forEach(function (el) { sio.observe(el); });
+    }
+  }
+
   /* safety sweep: anything already inside the viewport becomes visible even if
      the observer callback lags (tall viewports, prerender, screenshot tools) */
   function revealSweep() {
@@ -87,6 +105,11 @@
       if (el.classList.contains('is-in')) return;
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight + 200 && r.bottom > -200) el.classList.add('is-in');
+    });
+    stitches.forEach(function (el) {
+      if (el.classList.contains('is-in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight + 100 && r.bottom > -100) el.classList.add('is-in');
     });
   }
   window.addEventListener('load', revealSweep);
