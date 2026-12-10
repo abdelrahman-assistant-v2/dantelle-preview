@@ -399,8 +399,8 @@
       var w = bg.offsetWidth || 1200;
       var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
-      var Rx = w * (small ? 0.22 : 0.25);
-      var Ry = h * (small ? 0.11 : 0.15);
+      var Rx = w * (small ? 0.16 : 0.20);
+      var Ry = h * (small ? 0.08 : 0.11);
       var tilt = small ? 0.45 : 0.55;
       var base = progress * 900 + manual;
 
@@ -410,11 +410,13 @@
         var depth = c0;                        /* 1 front, -1 back */
         var x = Rx * s0;
         var y = -Ry * tilt * (c0 - 1);
-        var scale = 0.58 + 0.42 * ((depth + 1) / 2);
-        var op = depth < -0.35 ? 0 : Math.min(1, 0.30 + 0.70 * ((depth + 1) / 2));
-        var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.2);
+        var scale = 0.45 + 0.55 * Math.pow((depth + 1) / 2, 1.6);
+        var op = depth > 0.55 ? 1 : (depth < -0.2 ? 0 : Math.min(0.8, (depth + 0.2) * 0.85));
+        var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.8);
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
           'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
+        var im0 = card.querySelector('img');
+        if (im0 && im0.getAttribute('src') && !(im0.complete && im0.naturalWidth)) op = 0;
         card.style.opacity = op.toFixed(2);
         card.style.filter = blur ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
         card.style.zIndex = String(60 + Math.round(depth * 50));
@@ -426,6 +428,7 @@
         var img = card.querySelector('img');
         if (img && !img.getAttribute('src') && img.getAttribute('data-src') && depth > -0.35) {
           img.setAttribute('src', img.getAttribute('data-src'));
+          img.addEventListener('load', function () { bgPaint(); }, { once: true });
         }
       });
       bgDots.forEach(function (dot, i) {
