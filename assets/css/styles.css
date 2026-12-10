@@ -1116,3 +1116,11 @@ body{ font-family:var(--f-body); line-height:1.65; }
   .bw-tile-name{font-size:16px}
   .bw-tile-sub{font-size:8px;letter-spacing:.14em}
 }
+
+/* v49 — anchor jumps and the mobile sticky header: land below the header,
+   and give the brides wall room at the top on phones (header is two rows there). */
+html{scroll-padding-top:calc(var(--head-h) + 16px)}
+@media (max-width:760px){
+  html{scroll-padding-top:127px}
+  .bw-head{padding-top:72px}
+}
