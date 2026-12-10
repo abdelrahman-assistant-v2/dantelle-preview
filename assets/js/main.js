@@ -151,12 +151,15 @@
     var y = window.scrollY || window.pageYOffset || 0;
 
     if (hero && posters.length) {
+      /* depth, not travel: each poster drifts a short distance on its own speed
+         and eases to a stop, so it never leaves its lane inside the hero */
       var span = hero.offsetHeight || 700;
-      var heroY = Math.min(y, span + 140);
+      var t = Math.min(1, Math.max(0, y / span));
+      var eased = 1 - Math.pow(1 - t, 2);
       posters.forEach(function (p, i) {
-        var f = [0.17, 0.10, 0.21, 0.13][i % 4];
+        var amp = [26, 18, 34, 24][i % 4];
         p.style.transform = wide.matches
-          ? 'translate3d(0,' + (-(heroY * f)).toFixed(1) + 'px,0)'
+          ? 'translate3d(0,' + (-(eased * amp)).toFixed(1) + 'px,0)'
           : '';
       });
     }
