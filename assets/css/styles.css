@@ -1290,3 +1290,9 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .desk-b .hero-in .btn{margin-top:22px}
   .desk-b .hero-foot{grid-area:foot;margin-top:0}
 }
+
+/* v60 — desktop hero: keep each arrangement close to one screen */
+@media (min-width:761px){
+  .collage{max-width:1250px;margin-left:auto;margin-right:auto;margin-top:clamp(20px,3vh,34px)}
+  .desk-b .hero{grid-template-columns:1fr 1fr}
+}
