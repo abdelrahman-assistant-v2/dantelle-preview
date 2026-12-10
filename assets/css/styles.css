@@ -1034,13 +1034,13 @@ body{ font-family:var(--f-body); line-height:1.65; }
   text-align:center;
 }
 .brides .eyebrow{color:var(--brass-d);letter-spacing:.22em}
-.bw-title{
+.brides .bw-title{
   margin-top:16px;
   font-size:clamp(32px,4.5vw,62px);
   line-height:1.02;letter-spacing:-.015em;
   color:var(--ink);
 }
-.bw-title em{color:var(--brass-d);font-style:italic;font-weight:900}
+.brides .bw-title em{color:var(--brass-d);font-style:italic;font-weight:900}
 .bw-sub{
   margin:16px auto 0;max-width:54ch;
   font-family:var(--f-body);font-size:clamp(14px,1.25vw,16.5px);
