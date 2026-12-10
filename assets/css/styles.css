@@ -736,3 +736,7 @@ body{ font-family:var(--f-body); line-height:1.65; }
   .js .p1,.js .p2,.js .p3,.js .p4{ animation:posterIn 1.15s var(--ease-out) both; }
   .js .p2{ animation-delay:.12s; }
 }
+
+/* ---------- services list: Latin copy reads left to right ---------- */
+.svc li{ direction:ltr; text-align:left; }
+.svc li > div{ text-align:left; }
