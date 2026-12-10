@@ -102,8 +102,9 @@ em{font-style:italic}
 }
 .brand{
   display:flex;align-items:center;gap:12px;
-  font-family:var(--f-mark);
-  font-size:22px;letter-spacing:.26em;
+  font-family:var(--f-disp);
+  font-weight:900;
+  font-size:17px;letter-spacing:.16em;
   color:var(--ink);white-space:nowrap;
 }
 .brand-logo{width:42px;height:42px;display:block;flex:0 0 auto}
@@ -1283,4 +1284,9 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   .bw-photo.reveal img{ scale:none !important; transition:none !important; }
   .js .hero-title .w{ animation:none !important; }
   .scroll-progress{ display:none; }
+}
+
+/* v68 — the wordmark wears the display serif, at brand scale */
+@media (max-width:400px){
+  .brand{font-size:16px;letter-spacing:.14em}
 }
