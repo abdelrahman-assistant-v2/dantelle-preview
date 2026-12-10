@@ -395,14 +395,15 @@
       return Math.max(0, Math.min(1, -r.top / range));
     }
 
+    var spin = 0, spinTarget = 0, spinTicking = false;
     function bgPaint() {
       var w = bg.offsetWidth || 1200;
       var h = window.innerHeight || 800;
       var small = window.innerWidth <= 760;
-      var Rx = w * (small ? 0.16 : 0.20);
+      var Rx = w * (small ? 0.15 : 0.17);
       var Ry = h * (small ? 0.03 : 0.05);
       var tilt = small ? 0.45 : 0.55;
-      var base = progress * 900 + manual;
+      var base = -spin * STEP + manual;
 
       bgCards.forEach(function (card, i) {
         var th = (base + i * STEP) * Math.PI / 180;
@@ -410,8 +411,8 @@
         var depth = c0;                        /* 1 front, -1 back */
         var x = Rx * s0;
         var y = -Ry * tilt * (c0 - 1);
-        var scale = 0.50 + 0.50 * Math.pow((depth + 1) / 2, 1.4);
-        var op = depth > 0.55 ? 1 : (depth < -0.15 ? 0 : Math.min(0.55, (depth + 0.15) * 0.78));
+        var scale = 0.62 + 0.38 * Math.pow((depth + 1) / 2, 1.3);
+        var op = depth > 0.55 ? 1 : (depth < -0.15 ? 0 : Math.min(0.62, (depth + 0.15) * 0.85));
         var blur = reduced ? 0 : Math.max(0, (1 - depth) * 2.8);
         card.style.transform = 'translate(-50%,-50%) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) ' +
           'rotateY(' + (-s0 * 26).toFixed(1) + 'deg) scale(' + scale.toFixed(3) + ')';
@@ -449,6 +450,7 @@
     }
     function bgStep(dir) {
       manualTarget += dir * STEP;
+      bgSpinTo(Math.round(spinTarget));
       requestAnimationFrame(bgTick);
     }
     function bgAlignTo(i) {
@@ -456,6 +458,7 @@
       var want = -i * STEP;
       var diff = ((want - current) % 360 + 540) % 360 - 180;
       manualTarget += diff;
+      bgSpinTo(Math.round(spinTarget));
       requestAnimationFrame(bgTick);
     }
 
@@ -470,12 +473,23 @@
     bg.addEventListener('pointerup', function (e) {
       if (!bsw) return; bsw = false;
       var dx = e.clientX - bsx;
-      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; requestAnimationFrame(bgTick); }
+      if (Math.abs(dx) > 44) { manualTarget += dx < 0 ? STEP : -STEP; bgSpinTo(Math.round(spinTarget)); requestAnimationFrame(bgTick); }
     });
 
     var bgTicking = false;
+    function bgSpinTick() {
+      spin += (spinTarget - spin) * 0.14;
+      if (Math.abs(spinTarget - spin) < 0.002) { spin = spinTarget; spinTicking = false; }
+      bgPaint();
+      if (spinTicking) requestAnimationFrame(bgSpinTick);
+    }
+    function bgSpinTo(t) {
+      spinTarget = t;
+      if (!spinTicking) { spinTicking = true; requestAnimationFrame(bgSpinTick); }
+    }
     function bgOnScroll() {
       progress = bgProgress();
+      bgSpinTo(Math.round(progress * bgCards.length));
       bgPaint();
       bgTicking = false;
     }
@@ -484,7 +498,7 @@
       bgTicking = true;
       requestAnimationFrame(bgOnScroll);
     }, { passive: true });
-    window.addEventListener('resize', function () { progress = bgProgress(); bgPaint(); });
+    window.addEventListener('resize', function () { progress = bgProgress(); bgSpinTo(Math.round(progress * bgCards.length)); bgPaint(); });
 
     progress = bgProgress();
     bgPaint();
