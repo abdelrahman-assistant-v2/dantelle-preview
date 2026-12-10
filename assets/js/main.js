@@ -5,6 +5,25 @@
   'use strict';
 
   var head = document.querySelector('.site-head');
+
+  /* mobile nav: the inline row is hidden under 760px, so a MENU button drives it */
+  var navToggle = document.querySelector('.nav-toggle');
+  var navPanel = document.getElementById('site-nav');
+  if (navToggle && navPanel) {
+    var setNav = function (open) {
+      navPanel.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    navToggle.addEventListener('click', function () {
+      setNav(!navPanel.classList.contains('is-open'));
+    });
+    navPanel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setNav(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setNav(false);
+    });
+  }
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
   var sections = navLinks
     .map(function (a) {

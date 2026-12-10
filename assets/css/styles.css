@@ -1124,3 +1124,67 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
   html{scroll-padding-top:127px}
   .bw-head{padding-top:72px}
 }
+
+/* ==========================================================================
+   v50 — mobile: a designed first screen, and a nav that does not collide
+   ========================================================================== */
+
+.nav-toggle{display:none}
+
+@media (max-width:760px){
+  /* ---- header: MENU button + panel instead of a crushed inline row ---- */
+  .head-in{position:relative}
+  .nav-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:40px;padding:11px 14px;
+    background:transparent;border:1px solid var(--ink);color:var(--ink);
+    font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    cursor:pointer;
+  }
+  .nav-toggle[aria-expanded="true"]{background:var(--ink);color:var(--vellum)}
+  .nav{display:none}
+  .nav.is-open{
+    display:flex;flex-direction:column;
+    position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));top:100%;
+    margin:0;padding:4px var(--pad) 10px;
+    background:var(--vellum);border-top:1px solid var(--hair-30);border-bottom:1px solid var(--ink);
+    gap:0;font-size:12.5px;letter-spacing:.12em;z-index:120;
+    box-shadow:0 18px 30px rgba(14,27,28,.10);
+  }
+  .nav.is-open a{
+    display:flex;align-items:center;min-height:46px;
+    padding:12px 0;border-bottom:1px solid var(--hair-15);opacity:1;
+  }
+  .nav.is-open a:last-child{border-bottom:0}
+  .nav.is-open a::after{display:none}
+
+  /* ---- hero option A (default): one tall photograph, type under it ---- */
+  .hero{padding:14px var(--pad) 0;min-height:0}
+  .hero-rulers{display:none}
+  .collage{position:static;display:block;padding:0}
+  .poster{display:none}
+  .p1{display:block;position:static;transform:none;width:100%;padding:6px 6px 0;box-shadow:0 14px 30px rgba(14,27,28,.16)}
+  .p1 img{height:auto;width:100%}
+  .p1 figcaption{font-size:8.5px;padding:6px 2px 7px}
+  .hero-in{text-align:left;padding:0;margin:20px 0 0}
+  .hero-title{font-size:clamp(38px,11.2vw,54px);line-height:.95;letter-spacing:-.025em}
+  .hero-title .line-2{margin-left:0}
+  .hero-sub{font-size:14.5px;line-height:1.6;margin-top:12px;max-width:34ch}
+  .hero-stats{font-size:8.5px;letter-spacing:.14em;line-height:1.9;margin-top:12px}
+  .hero-in .btn{margin-top:16px;width:100%;justify-content:center;min-height:48px}
+  .hero-foot{margin-top:18px;padding:12px 0 14px;font-size:8.5px;gap:8px}
+
+  /* ---- hero option B (?hero=b): typographic first screen ---- */
+  .hero-b .hero{padding-top:18px}
+  .hero-b .collage{display:flex;justify-content:flex-end;padding:16px 0 4px;order:2}
+  .hero-b .poster{display:none}
+  .hero-b .p2{display:block;position:static;transform:none;width:62%;padding:5px 5px 0;box-shadow:0 12px 26px rgba(14,27,28,.14)}
+  .hero-b .p2 img{height:auto;width:100%}
+  .hero-b .p2 figcaption{font-size:8px;padding:5px 2px 6px}
+  .hero-b .hero-in{order:1;margin:0;padding:0;text-align:left}
+  .hero-b .hero-title{font-size:clamp(42px,13.2vw,66px);line-height:.9;letter-spacing:-.03em;padding-bottom:14px;border-bottom:1px solid var(--hair-30)}
+  .hero-b .hero-sub{margin-top:14px;font-size:14.5px;max-width:32ch}
+  .hero-b .hero-stats{margin-top:10px;font-size:8.5px}
+  .hero-b .hero-in .btn{margin-top:18px;width:100%;justify-content:center;min-height:48px}
+  .hero-b .hero-foot{order:3;margin-top:16px}
+}

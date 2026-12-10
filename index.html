@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=49">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/styles.css?v=50">
+<script>document.documentElement.classList.add('js');if(/[?&]hero=b/.test(location.search))document.documentElement.classList.add('hero-b');</script>
 </head>
 <body>
 
@@ -29,7 +29,7 @@
            sizes="44px" width="180" height="180" alt="Dantelle Wedding Gallery">
       <span class="brand-word">DANTELLE</span>
     </a>
-    <nav class="nav" aria-label="Site sections">
+    <nav class="nav" id="site-nav" aria-label="Site sections">
       <a href="#our-work">OUR WORK</a>
       <a href="#the-brides">THE BRIDES</a>
       <a href="#the-films">THE FILMS</a>
@@ -37,6 +37,7 @@
       <a href="#appointments">APPOINTMENTS</a>
     </nav>
     <div class="head-right">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
       <a class="btn btn-brass btn-sm" href="https://wa.me/201069576876?text=Hello%20Dantelle%2C%20I%20would%20like%20to%20book%20an%20appointment%20%E2%80%94%20could%20you%20tell%20me%20the%20available%20times%3F" target="_blank" rel="noopener">BOOK</a>
     </div>
   </div>
@@ -461,6 +462,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=47" defer></script>
+<script src="assets/js/main.js?v=50" defer></script>
 </body>
 </html>
