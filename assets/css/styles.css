@@ -1142,7 +1142,7 @@ html{scroll-padding-top:calc(var(--head-h) + 16px)}
     cursor:pointer;
   }
   .nav-toggle[aria-expanded="true"]{background:var(--ink);color:var(--vellum)}
-  .nav{display:none}
+  .nav{display:none;left:0}
   .nav.is-open{
     display:flex;flex-direction:column;
     position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));top:100%;
