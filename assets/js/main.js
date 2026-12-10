@@ -231,37 +231,167 @@
   }
 
 
-  /* ---- films: one reel at a time, poster until it is asked for ---- */
-  var films = Array.prototype.slice.call(document.querySelectorAll('[data-film]'));
-  if (films.length) {
-    var stopAll = function (except) {
-      films.forEach(function (f) {
-        if (f === except) return;
-        var v = f.querySelector('.film-video');
-        if (!v) return;
-        v.pause();
-        f.classList.remove('is-playing');
+  /* ---- films: a slideshow, one reel at a time ---- */
+  var fs = document.querySelector('[data-films-slider]');
+  if (fs) {
+    var fsSlides = Array.prototype.slice.call(fs.querySelectorAll('.fs-slide'));
+    var fsDots = Array.prototype.slice.call(fs.querySelectorAll('.fs-dot'));
+    var fsPrev = fs.querySelector('.fs-prev');
+    var fsNext = fs.querySelector('.fs-next');
+    var fsTotal = fsSlides.length;
+    var fsIndex = 0;
+    var fsTimer = null;
+    var fsPlaying = false;      /* the visitor pressed play: the slideshow holds still */
+    var AUTOPLAY_MS = 6000;
+
+    function loadReel(slide) {
+      var v = slide.querySelector('.film-video');
+      if (!v || v.getAttribute('src')) return;
+      var src = v.getAttribute('data-src');
+      if (!src) return;
+      v.setAttribute('src', src);
+      v.load();
+    }
+
+    function paint() {
+      fsSlides.forEach(function (slide, i) {
+        var d = (i - fsIndex + fsTotal) % fsTotal;
+        slide.classList.toggle('is-active', i === fsIndex);
+        slide.classList.toggle('is-before', i !== fsIndex && d > fsTotal / 2);
+        slide.setAttribute('aria-hidden', i === fsIndex ? 'false' : 'true');
       });
-    };
-    films.forEach(function (film) {
-      var video = film.querySelector('.film-video');
-      var btn = film.querySelector('.film-play');
+      fsDots.forEach(function (dot, i) {
+        dot.classList.toggle('is-on', i === fsIndex);
+        dot.setAttribute('aria-selected', i === fsIndex ? 'true' : 'false');
+      });
+      loadReel(fsSlides[fsIndex]);
+      /* a reel that slides out of view stops playing */
+      fsSlides.forEach(function (slide, i) {
+        if (i === fsIndex) return;
+        var v = slide.querySelector('.film-video');
+        if (v && !v.paused) v.pause();
+        slide.classList.remove('is-playing');
+      });
+    }
+
+    function stopTimer() {
+      if (fsTimer) { clearInterval(fsTimer); fsTimer = null; }
+    }
+    function startTimer() {
+      stopTimer();
+      if (reduced || fsPlaying || document.hidden) return;
+      fsTimer = setInterval(function () { goTo(fsIndex + 1); }, AUTOPLAY_MS);
+    }
+    function goTo(next) {
+      fsIndex = (next + fsTotal) % fsTotal;
+      paint();
+      startTimer();
+    }
+
+    if (fsPrev) fsPrev.addEventListener('click', function () { goTo(fsIndex - 1); });
+    if (fsNext) fsNext.addEventListener('click', function () { goTo(fsIndex + 1); });
+    fsDots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var i = parseInt(dot.getAttribute('data-i'), 10);
+        if (!isNaN(i)) goTo(i);
+      });
+    });
+
+    fsSlides.forEach(function (slide) {
+      var video = slide.querySelector('.film-video');
+      var btn = slide.querySelector('.film-play');
       if (!video) return;
       var toggle = function () {
         if (video.paused) {
-          stopAll(film);
+          fsSlides.forEach(function (other) {
+            if (other === slide) return;
+            var ov = other.querySelector('.film-video');
+            if (ov && !ov.paused) ov.pause();
+            other.classList.remove('is-playing');
+          });
           var p = video.play();
           if (p && p.catch) p.catch(function () {});
-          film.classList.add('is-playing');
+          slide.classList.add('is-playing');
+          fsPlaying = true;
+          stopTimer();
         } else {
           video.pause();
-          film.classList.remove('is-playing');
+          slide.classList.remove('is-playing');
+          fsPlaying = false;
+          startTimer();
         }
       };
       if (btn) btn.addEventListener('click', toggle);
       video.addEventListener('click', toggle);
       video.addEventListener('ended', function () {
-        film.classList.remove('is-playing');
+        slide.classList.remove('is-playing');
+        fsPlaying = false;
+        startTimer();
+      });
+    });
+
+    /* swipe / drag between reels */
+    var fsStage = fs.querySelector('.fs-stage');
+    if (fsStage) {
+      var sx = 0, sy = 0, swiping = false;
+      fsStage.addEventListener('pointerdown', function (e) {
+        if (e.button) return;
+        sx = e.clientX; sy = e.clientY; swiping = true;
+      });
+      fsStage.addEventListener('pointerup', function (e) {
+        if (!swiping) return;
+        swiping = false;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) goTo(fsIndex + (dx < 0 ? 1 : -1));
+      });
+      fsStage.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(fsIndex - 1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(fsIndex + 1); }
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopTimer(); else startTimer();
+    });
+
+    paint();
+    startTimer();
+  }
+
+  /* ---- brides: a light parallax drift on the masonry photos ---- */
+  var brideImgs = Array.prototype.slice.call(document.querySelectorAll('.bg-item img'));
+  if (brideImgs.length && !reduced && window.matchMedia('(min-width:761px)').matches) {
+    var bTicking = false;
+    var driftBrides = function () {
+      var vh = window.innerHeight || 800;
+      brideImgs.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < -240 || r.top > vh + 240) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;      /* roughly -1 .. 1 */
+        p = Math.max(-1, Math.min(1, p));
+        img.style.transform = 'translate3d(0,' + (p * -16).toFixed(1) + 'px,0) scale(1.08)';
+      });
+      bTicking = false;
+    };
+    window.addEventListener('scroll', function () {
+      if (bTicking) return;
+      bTicking = true;
+      window.requestAnimationFrame(driftBrides);
+    }, { passive: true });
+    window.addEventListener('resize', driftBrides);
+    driftBrides();
+  }
+
+  /* ---- details: tap to open a crop on touch screens ---- */
+  var detItems = Array.prototype.slice.call(document.querySelectorAll('.det-item'));
+  if (detItems.length && window.matchMedia('(hover: none)').matches) {
+    detItems.forEach(function (item) {
+      item.addEventListener('click', function () {
+        var wasOpen = item.classList.contains('is-open');
+        detItems.forEach(function (o) { o.classList.remove('is-open'); });
+        if (wasOpen) return;
+        item.classList.add('is-open');
+        item.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
       });
     });
   }
