@@ -393,6 +393,7 @@
     var bgPrev = bg.querySelector('.bg-prev');
     var bgNext = bg.querySelector('.bg-next');
     var bgNav = bg.querySelector('.bg-nav');
+    var bgCardsEl = bg.querySelector('.bg-cards');
     var bgCaption = bg.querySelector('.bg-caption');
     var bgCapNum = bg.querySelector('[data-bg-num]');
     var bgCapTxt = bg.querySelector('[data-bg-cap]');
@@ -417,6 +418,7 @@
       var ch = bgCards[0].offsetHeight || (small ? 300 : 400);
       var R = cw * (small ? 1.12 : 1.16);
       var stepY = ch * (small ? 0.15 : 0.14);
+      if (bgCardsEl) bgCardsEl.style.perspectiveOrigin = '50% ' + anchor.toFixed(0) + 'px';
       var spin = reduced ? manual : progress * 9 + manual;
       var bestAbs = 99;
 
